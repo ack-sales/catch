@@ -6853,6 +6853,93 @@
   #myStatsBody #stampCard .stamp-helper { margin-top: 10px !important; padding: 8px 8px !important; font-size: 12.5px !important; line-height: 1.4 !important; word-break: keep-all !important; }
   #myStatsBody #stampCard .stamp-note { margin-top: 6px !important; }
 </style>
+<style id="exec-dash-20270102">
+  /* ===== 영업팀 전용 전체 캐치 현황: 딥네이비→로열블루 임원 대시보드 카드 (2027-01-02) ===== */
+  .team-dash {
+    position: relative !important;
+    overflow: hidden !important;
+    padding: 17px 17px 16px !important;
+    border-radius: 24px !important;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(255, 214, 122, 0.20) 0%, rgba(255, 214, 122, 0) 44%),
+      radial-gradient(circle at 0% 100%, rgba(90, 160, 255, 0.22) 0%, rgba(90, 160, 255, 0) 46%),
+      linear-gradient(145deg, #0D2447 0%, #173C78 65%, #1D4E9C 100%) !important;
+    border: 1.5px solid rgba(243, 217, 139, 0.94) !important;
+    border-bottom: 5px solid #B9892B !important;
+    box-shadow: 0 14px 28px -14px rgba(9, 27, 64, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+    color: #FFFFFF !important;
+  }
+  .team-dash::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    border-radius: 22px !important;
+    pointer-events: none !important;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 24px 32px -24px rgba(125, 180, 255, 0.5) !important;
+  }
+  .team-dash .hero-dash-inner { position: relative !important; z-index: 2 !important; padding: 0 !important; }
+  .team-dash .hero-dash-top { margin-bottom: 8px !important; }
+  .team-dash .hero-dash-title {
+    color: #FFFFFF !important;
+    font-size: 15.5px !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.02em !important;
+    text-shadow: 0 1px 0 rgba(6, 20, 48, 0.55) !important;
+  }
+  .team-dash .hero-dash-tag {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    font-size: 11px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.02em !important;
+    color: #3E2A05 !important;
+    background: linear-gradient(180deg, #FBE7A6 0%, #E8C160 100%) !important;
+    border: 1px solid #FFF3C4 !important;
+    padding: 4px 10px !important;
+    border-radius: 999px !important;
+    box-shadow: 0 2px 0 #A87B1C, 0 4px 10px rgba(0, 0, 0, 0.28) !important;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) !important;
+  }
+  .team-dash .hero-dash-tag::before { content: "★" !important; font-size: 10px !important; line-height: 1 !important; color: #8A5A00 !important; }
+  .team-dash .kpi-row { margin: 12px 0 9px !important; }
+  .team-dash .kpi-box + .kpi-box { border-left: 1.5px solid rgba(252, 226, 160, 0.34) !important; }
+  .team-dash .kpi-val {
+    color: #FFFFFF !important;
+    font-size: 28px !important;
+    font-weight: 900 !important;
+    line-height: 1.1 !important;
+    text-shadow: 0 2px 6px rgba(4, 16, 44, 0.55) !important;
+  }
+  .team-dash .kpi-lbl {
+    color: #B9D3F5 !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.01em !important;
+  }
+  .team-dash #dashScoreSub { color: #B9D3F5 !important; font-size: 11px !important; }
+  .team-dash #dashGoalRow { color: #EAF3FF !important; font-size: 13px !important; margin-top: 10px !important; }
+  .team-dash #dashGoalPct {
+    color: #FFE08A !important;
+    font-size: 19px !important;
+    font-weight: 900 !important;
+    text-shadow: 0 1px 0 rgba(6, 20, 48, 0.55) !important;
+  }
+  .team-dash .hero-gauge {
+    height: 10px !important;
+    background: rgba(8, 24, 58, 0.62) !important;
+    border: 1.5px solid rgba(243, 217, 139, 0.42) !important;
+    box-shadow: inset 0 2px 4px rgba(2, 10, 28, 0.55) !important;
+    border-radius: 999px !important;
+    overflow: hidden !important;
+    margin-top: 6px !important;
+  }
+  .team-dash .hero-gauge-fill {
+    background: linear-gradient(90deg, #FFE9A8 0%, #F7C85A 55%, #E4A330 100%) !important;
+    box-shadow: 0 0 10px rgba(255, 214, 122, 0.55) !important;
+    border-radius: 999px !important;
+  }
+</style>
 </head>
 <body>
 <img src="bg-pop.webp" alt="" class="pop-bg-img" aria-hidden="true">
@@ -7669,24 +7756,35 @@
   var sheetBody = document.getElementById("sheetBody");
 
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
-  // 캐치 번호: MMDD-NN (예: 0102-01). 그날 기존 번호의 최대 NN + 1, 100 이상은 그대로 표기(0102-100)
+  // 캐치 번호: MMDD-XXX (예: 0102-K4M). O, I, 0, 1을 뺀 3자리 무작위 영문/숫자이며 기존 번호와 겹치지 않게 생성
   function generateCatchCode(dateObj) {
     var d = dateObj instanceof Date ? dateObj : new Date();
     var mmdd = pad(d.getMonth() + 1) + pad(d.getDate());
-    var maxN = 0;
+    var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    var used = {};
     try {
       loadLeads().forEach(function (x) {
-        if (!x || !x.catchCode) return;
-        var m = /^(\d{4})-(\d{2,4})$/.exec(String(x.catchCode).trim());
-        if (m && m[1] === mmdd) {
-          var n = parseInt(m[2], 10);
-          if (!isNaN(n) && n > maxN) maxN = n;
-        }
+        if (x && x.catchCode) used[String(x.catchCode).trim().toUpperCase()] = true;
       });
     } catch (e) {}
-    var next = maxN + 1;
-    var nn = next < 10 ? "0" + next : String(next);
-    return mmdd + "-" + nn;
+    var last = mmdd + "-AAA";
+    for (var attempt = 0; attempt < 40; attempt++) {
+      var rnd = null;
+      try {
+        if (window.crypto && window.crypto.getRandomValues) {
+          rnd = new Uint32Array(3);
+          window.crypto.getRandomValues(rnd);
+        }
+      } catch (e) { rnd = null; }
+      var suffix = "";
+      for (var i = 0; i < 3; i++) {
+        var r = rnd ? (rnd[i] % chars.length) : Math.floor(Math.random() * chars.length);
+        suffix += chars.charAt(r);
+      }
+      last = mmdd + "-" + suffix;
+      if (!used[last]) return last;
+    }
+    return last;
   }
   function contactSummary(x) {
     if (!x) return "";
@@ -10631,6 +10729,14 @@
       pointPillBtn.addEventListener("click", function () { openBtn.click(); });
     }
   })();
+
+  renderSolutionChips();
+  updateSummaryAndList();
+  updateFormState();
+  window.addEventListener("ack-sheet-synced", function () {
+    updateSummaryAndList();
+    updateFormState();
+  });
 })();
   var mapModalEl = document.getElementById("mapModal");
   var mapCloseBtnEl = document.getElementById("mapCloseBtn");
