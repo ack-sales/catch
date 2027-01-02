@@ -5912,6 +5912,12 @@
     border-color: #C9DFFA !important;
     color: #1D65DA !important;
   }
+  .action-grid.has-selection .action-btn:not(.selected) {
+    opacity: 0.58 !important;
+    transform: none !important;
+    filter: saturate(0.85) !important;
+  }
+  .action-btn.selected::after { content: none !important; display: none !important; }
   .xp-pill {
     top: -10px !important;
     right: 12px !important;
@@ -6178,7 +6184,7 @@
   }
   .lead-item .lead-hospital { color: #0F2A56 !important; }
   .catch-code-pill { background: #EAF3FF !important; border: 1px solid #C9DEFA !important; color: #1348B5 !important; }
-  .lead-info-grid { background: #F4F9FF !important; border: 1px solid #DCE8F8 !important; }
+  .lead-info-grid { background: #F6F8FC !important; border: 1px solid #E5ECF5 !important; }
   .li-k { color: #6B85A6 !important; }
   .li-v { color: #10284A !important; }
   .lead-item .lead-foot { border-top: 1px solid #E1EDFB !important; color: #6B85A6 !important; }
