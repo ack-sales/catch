@@ -4746,6 +4746,468 @@
     display: none !important;
     margin: 0 !important;
   }
+
+  /* 13) 현장 증빙: 부서 → 파트 → 직급 2행 그리드 */
+  #contactFieldGrid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+  #contactDeptSelect { grid-column: 1 / -1 !important; }
+  #contactPartSelect {
+    width: 100% !important;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FB 100%) !important;
+    border: 1.5px solid #C9D5E4 !important;
+    border-bottom: 3.5px solid #B6C5D8 !important;
+    border-radius: 14px !important;
+    min-height: 48px !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    color: #0F2342 !important;
+    padding: 10px 12px !important;
+    box-shadow: 0 3px 8px rgba(15, 35, 66, 0.06) !important;
+  }
+  #contactDeptCustom, #contactPartCustom, #contactRankCustom { margin-top: 8px; }
+
+  /* 14) 구두 동의 확인: 문구와 체크박스 빨간색 강조 */
+  .consent-box {
+    background: linear-gradient(180deg, #FFF8F7 0%, #FDECEA 100%) !important;
+    border: 1.5px solid #F1A7A0 !important;
+    border-bottom: 4px solid #DC5A4F !important;
+    box-shadow: 0 6px 14px rgba(185, 28, 28, 0.12), inset 0 1px 0 #FFFFFF !important;
+  }
+  .consent-box strong,
+  .consent-box .consent-main {
+    color: #DC2626 !important;
+    font-weight: 900 !important;
+    font-size: 14.5px !important;
+    letter-spacing: -0.02em !important;
+    line-height: 1.4 !important;
+  }
+  .consent-box input[type="checkbox"] {
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    width: 24px !important;
+    height: 24px !important;
+    flex: 0 0 24px !important;
+    margin-top: 0 !important;
+    border: 2.5px solid #DC2626 !important;
+    border-radius: 7px !important;
+    background: #FFFFFF !important;
+    accent-color: #DC2626 !important;
+    box-shadow: 0 2px 0 rgba(185, 28, 28, 0.22) !important;
+    position: relative !important;
+    cursor: pointer !important;
+  }
+  .consent-box input[type="checkbox"]:checked {
+    background: #DC2626 !important;
+    border-color: #DC2626 !important;
+  }
+  .consent-box input[type="checkbox"]:checked::after {
+    content: "" !important;
+    position: absolute !important;
+    left: 6px !important;
+    top: 2px !important;
+    width: 6px !important;
+    height: 11px !important;
+    border: solid #FFFFFF !important;
+    border-width: 0 3px 3px 0 !important;
+    transform: rotate(45deg) !important;
+  }
+  .consent-box small {
+    color: #8A3A34 !important;
+  }
+
+  /* 15) 캐치 완료 팝업: 캐치 번호 + 번호 복사 */
+  #cheerToast {
+    width: min(86vw, 326px) !important;
+    padding: 22px 20px 20px !important;
+    gap: 8px !important;
+  }
+  #cheerToast img {
+    width: 118px !important;
+  }
+  #cheerToast .ct-title {
+    font-size: 28px !important;
+  }
+  #cheerCodeBox {
+    margin-top: 10px !important;
+    padding: 10px 12px 11px !important;
+    border-radius: 16px !important;
+    background: #FFFFFF !important;
+    border: 1.5px solid #E2CF95 !important;
+    box-shadow: 0 3px 0 #E6D6A8, inset 0 1px 0 #FFFFFF !important;
+  }
+  #cheerToast .ct-code-label {
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    color: #8A6A1E !important;
+    letter-spacing: 0.02em !important;
+  }
+  #cheerToast .ct-code-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    margin-top: 3px !important;
+    flex-wrap: wrap !important;
+  }
+  #cheerToast .ct-code {
+    font-size: 23px !important;
+    font-weight: 900 !important;
+    color: #0F2342 !important;
+    letter-spacing: 0.03em !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+  #cheerToast .ct-copy-btn {
+    border: 0 !important;
+    border-radius: 999px !important;
+    min-height: 34px !important;
+    padding: 0 13px !important;
+    background: linear-gradient(145deg, #1B3A68 0%, #0F2342 100%) !important;
+    color: #FFFFFF !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.02em !important;
+    cursor: pointer !important;
+    box-shadow: 0 2px 0 #08152B !important;
+    white-space: nowrap !important;
+  }
+  #cheerToast .ct-copy-btn:active { transform: translateY(1px) !important; }
+  #cheerToast .ct-copy-btn.copied {
+    background: linear-gradient(145deg, #1E9E5A 0%, #157347 100%) !important;
+    box-shadow: 0 2px 0 #0E4F30 !important;
+  }
+  #cheerToast .ct-code-hint {
+    margin-top: 6px !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    color: #7A6224 !important;
+    line-height: 1.4 !important;
+    word-break: keep-all !important;
+  }
+
+  /* 16) 영업팀 확인 카드 가독성 개편 */
+  .lead-item {
+    padding: 15px 14px 12px !important;
+    border-radius: 16px !important;
+  }
+  .lead-item .lead-hospital {
+    width: 100% !important;
+    font-size: 17.5px !important;
+    font-weight: 800 !important;
+    line-height: 1.32 !important;
+    letter-spacing: -0.02em !important;
+    color: #0F213B !important;
+    word-break: keep-all !important;
+    overflow-wrap: anywhere !important;
+  }
+  .lead-meta-row {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    margin-top: 9px !important;
+  }
+  .catch-code-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.02em !important;
+    padding: 4px 9px !important;
+    border-radius: 8px !important;
+    background: #EAF1FB !important;
+    border: 1px solid #CDDDF2 !important;
+    color: #17335C !important;
+    font-variant-numeric: tabular-nums !important;
+    white-space: nowrap !important;
+    line-height: 1.3 !important;
+  }
+  .lead-status-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    padding: 4px 10px !important;
+    border-radius: 999px !important;
+    white-space: nowrap !important;
+    line-height: 1.3 !important;
+  }
+  .lead-status-badge.st-verified { background: #E4F5EA !important; color: #157347 !important; border: 1px solid #BFE3CC !important; }
+  .lead-status-badge.st-verified1 { background: #E3F1F6 !important; color: #0F5E78 !important; border: 1px solid #C0DEE9 !important; }
+  .lead-status-badge.st-pending { background: #FFF3D1 !important; color: #8A5A00 !important; border: 1px solid #F1D88F !important; }
+  .lead-status-badge.st-rejected { background: #EEF1F5 !important; color: #56657A !important; border: 1px solid #D7DEE8 !important; }
+  .lead-info-grid {
+    margin-top: 11px !important;
+    background: #F6F8FC !important;
+    border: 1px solid #E5ECF5 !important;
+    border-radius: 12px !important;
+    padding: 10px 12px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+  }
+  .li-row {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+  .li-k {
+    flex: 0 0 66px !important;
+    width: 66px !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    color: #6B7C93 !important;
+    line-height: 1.5 !important;
+    letter-spacing: -0.03em !important;
+    white-space: nowrap !important;
+  }
+  .li-v {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #142640 !important;
+    line-height: 1.45 !important;
+    word-break: keep-all !important;
+    overflow-wrap: anywhere !important;
+  }
+  .lead-item .lead-foot {
+    margin-top: 11px !important;
+    padding-top: 10px !important;
+    border-top: 1px solid #E5ECF5 !important;
+    gap: 6px !important;
+  }
+  .lead-item .lead-foot > span:first-child {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* 17) B안: 밝은 팝 스탬프 카드 + 로열 블루 CTA */
+  #view-form .field {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F7FBFF 100%) !important;
+    border: 1.5px solid #DCE8F7 !important;
+    border-bottom: 4px solid #C9DBF1 !important;
+    border-radius: 22px !important;
+    box-shadow: 0 8px 20px rgba(29, 101, 218, 0.08), inset 0 1px 0 #FFFFFF !important;
+  }
+  #view-form .bento-tile {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F3F9FF 100%) !important;
+    border: 1.5px solid #DCE8F7 !important;
+    border-bottom: 4px solid #C9DBF1 !important;
+    box-shadow: 0 8px 18px rgba(29, 101, 218, 0.09), inset 0 1px 0 #FFFFFF !important;
+  }
+  #view-form .bento-tile.filled {
+    background: linear-gradient(180deg, #FFFFFF 0%, #EAF3FF 100%) !important;
+    border-color: #8FB6F2 !important;
+    border-bottom-color: #5E92E8 !important;
+  }
+
+  #stampCard {
+    margin: 12px 0 14px !important;
+    padding: 14px 12px 12px !important;
+    border-radius: 24px !important;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F1F7FF 100%) !important;
+    border: 1.5px solid #DCE8F8 !important;
+    border-bottom: 4px solid #C3D8F0 !important;
+    box-shadow: 0 10px 22px rgba(29, 101, 218, 0.10), inset 0 1px 0 #FFFFFF !important;
+  }
+  #stampCard .stamp-head {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+    padding: 0 2px !important;
+  }
+  #stampCard .stamp-title {
+    font-size: 16px !important;
+    font-weight: 900 !important;
+    color: #0F2342 !important;
+    letter-spacing: -0.02em !important;
+    white-space: nowrap !important;
+  }
+  #stampCard .stamp-goal {
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    color: #1D65DA !important;
+    background: #E9F2FF !important;
+    border: 1px solid #C9DCFA !important;
+    padding: 4px 8px !important;
+    border-radius: 999px !important;
+    white-space: nowrap !important;
+    letter-spacing: -0.02em !important;
+  }
+  #stampCard .stamp-slots {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 6px !important;
+    margin-top: 12px !important;
+  }
+  #stampCard .stamp-slot {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 7px !important;
+    padding: 2px 0 0 !important;
+  }
+  #stampCard .stamp-coin {
+    position: relative !important;
+    width: 58px !important;
+    height: 58px !important;
+    border-radius: 50% !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #EDF4FD !important;
+    border: 2.5px dashed #B6D0F1 !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+  }
+  #stampCard .stamp-star {
+    font-size: 27px !important;
+    line-height: 1 !important;
+    color: #C3D7EE !important;
+    transition: color 0.2s ease !important;
+  }
+  #stampCard .stamp-check {
+    position: absolute !important;
+    top: -5px !important;
+    right: -5px !important;
+    width: 22px !important;
+    height: 22px !important;
+    border-radius: 50% !important;
+    background: #1D65DA !important;
+    color: #FFFFFF !important;
+    font-size: 12px !important;
+    font-weight: 900 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 2px solid #FFFFFF !important;
+    box-shadow: 0 2px 4px rgba(19, 72, 181, 0.35) !important;
+    opacity: 0 !important;
+    transform: scale(0.4) !important;
+    transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1.5, 0.36, 1) !important;
+  }
+  #stampCard .stamp-label {
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    color: #7A8BA1 !important;
+    letter-spacing: -0.03em !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+  #stampCard .stamp-slot.on .stamp-coin {
+    background: radial-gradient(circle at 32% 26%, #FFF6C2 0%, #FCD34D 40%, #F59E0B 76%, #D97706 100%) !important;
+    border: 2.5px solid #FDE68A !important;
+    box-shadow: 0 5px 0 #B45309, 0 8px 16px rgba(217, 119, 6, 0.34), inset 0 2px 0 rgba(255, 255, 255, 0.72) !important;
+    animation: stampPop 0.45s cubic-bezier(0.22, 1.5, 0.36, 1) !important;
+  }
+  #stampCard .stamp-slot.on .stamp-star {
+    color: #FFFFFF !important;
+    text-shadow: 0 2px 0 #B45309, 0 0 8px rgba(255, 248, 200, 0.8) !important;
+  }
+  #stampCard .stamp-slot.on .stamp-check {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+  }
+  #stampCard .stamp-slot.on .stamp-label {
+    color: #0F2342 !important;
+  }
+  @keyframes stampPop {
+    0% { transform: scale(0.6); }
+    65% { transform: scale(1.14); }
+    100% { transform: scale(1); }
+  }
+  #stampCard .stamp-helper {
+    margin-top: 10px !important;
+    padding: 8px 10px !important;
+    border-radius: 13px !important;
+    background: #F0F6FF !important;
+    border: 1px solid #D7E6FB !important;
+    text-align: center !important;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    color: #1453B8 !important;
+    letter-spacing: -0.02em !important;
+  }
+  #stampCard .stamp-helper.all-done {
+    background: linear-gradient(180deg, #FFF9E6 0%, #FDF0C4 100%) !important;
+    border-color: #F1D88F !important;
+    color: #8A5A00 !important;
+  }
+
+  /* +1P / +3P 플로팅 배지 */
+  .action-btn {
+    position: relative !important;
+    overflow: visible !important;
+  }
+  .xp-pill {
+    position: absolute !important;
+    top: -9px !important;
+    right: 10px !important;
+    z-index: 5 !important;
+    padding: 3px 9px !important;
+    border-radius: 999px !important;
+    font-size: 12px !important;
+    font-weight: 900 !important;
+    line-height: 1.2 !important;
+    border: 2px solid #FFFFFF !important;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.14), 0 4px 10px rgba(0, 0, 0, 0.12) !important;
+    pointer-events: none !important;
+    letter-spacing: 0.01em !important;
+  }
+  .xp-pill.xp-amber {
+    background: linear-gradient(180deg, #FFC44D 0%, #F59E0B 100%) !important;
+    color: #4A2B00 !important;
+  }
+  .xp-pill.xp-green {
+    background: linear-gradient(180deg, #34D399 0%, #10B981 100%) !important;
+    color: #043D2A !important;
+  }
+
+  /* 로열 블루 3D CTA + 샴페인 골드 테두리 */
+  #submitBtn:not(:disabled) {
+    background: linear-gradient(180deg, #2B7AF0 0%, #1D65DA 46%, #1348B5 100%) !important;
+    border: 2.5px solid #F3D98B !important;
+    border-bottom: 5px solid #B9892B !important;
+    border-radius: 20px !important;
+    box-shadow: 0 10px 20px -6px rgba(19, 72, 181, 0.55), 0 4px 0 #0E3688, inset 0 2px 0 rgba(255, 255, 255, 0.35) !important;
+    text-shadow: 0 1px 0 rgba(8, 30, 80, 0.45) !important;
+    letter-spacing: -0.01em !important;
+  }
+  #submitBtn:not(:disabled)::before {
+    content: "★ " !important;
+    color: #FFE07A !important;
+    font-size: 1.05em !important;
+    text-shadow: 0 1px 0 #8A5A00 !important;
+  }
+  #submitBtn:not(:disabled):active {
+    transform: translateY(2px) !important;
+    border-bottom-width: 3px !important;
+    box-shadow: 0 4px 10px -4px rgba(19, 72, 181, 0.45), 0 1px 0 #0E3688 !important;
+  }
+  #submitBtn:disabled {
+    background: linear-gradient(180deg, #E9EEF6 0%, #DCE3EE 100%) !important;
+    border: 1.5px solid #D2DBE8 !important;
+    border-bottom: 4px solid #BFCBDC !important;
+    box-shadow: none !important;
+  }
+
+  /* 캐치 완료 팝업 스탬프 배지 */
+  #cheerToast .ct-stamp-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 0 auto 6px !important;
+    padding: 4px 12px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(180deg, #FFE58A 0%, #F5B82E 100%) !important;
+    color: #5A3A00 !important;
+    font-size: 12.5px !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.01em !important;
+    border: 1.5px solid #FFF3C4 !important;
+    box-shadow: 0 3px 0 #C98A12, 0 5px 10px rgba(201, 138, 18, 0.25) !important;
+  }
 </style>
 </head>
 <body>
@@ -4817,6 +5279,29 @@
           </div>
           <button type="button" id="openMyStatsBtn" class="my-stats-trigger">🔐 내 현황 보기 (4자리 확인 번호)</button>
         </div>
+      </div>
+
+      <!-- B안: 오늘의 캐치 스탬프 진행 카드 -->
+      <div id="stampCard" class="stamp-card" aria-label="오늘의 캐치 스탬프">
+        <div class="stamp-head">
+          <span class="stamp-title">⭐ 오늘의 캐치 스탬프</span>
+          <span class="stamp-goal">별 3개 모으면 캐치 완료!</span>
+        </div>
+        <div class="stamp-slots">
+          <div class="stamp-slot" id="stampSlot1">
+            <span class="stamp-coin"><span class="stamp-star" aria-hidden="true">★</span><span class="stamp-check" aria-hidden="true">✓</span></span>
+            <span class="stamp-label">등록 정보</span>
+          </div>
+          <div class="stamp-slot" id="stampSlot2">
+            <span class="stamp-coin"><span class="stamp-star" aria-hidden="true">★</span><span class="stamp-check" aria-hidden="true">✓</span></span>
+            <span class="stamp-label">관심 솔루션</span>
+          </div>
+          <div class="stamp-slot" id="stampSlot3">
+            <span class="stamp-coin"><span class="stamp-star" aria-hidden="true">★</span><span class="stamp-check" aria-hidden="true">✓</span></span>
+            <span class="stamp-label">캐치 준비!</span>
+          </div>
+        </div>
+        <div id="stampHelper" class="stamp-helper">등록자와 병원을 고르면 첫 별을 받아요!</div>
       </div>
 
       <!-- 2×2 벤토 타일 그리드 -->
@@ -4935,11 +5420,13 @@
         </div>
         <div id="actionGrid" class="action-grid">
           <button type="button" class="action-btn" data-action="brochure">
+            <span class="xp-pill xp-amber" aria-hidden="true">+1P</span>
             <span class="act-icon" aria-hidden="true"><svg class="ico3d" viewBox="0 0 24 24"><defs><linearGradient id="iBrC" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#254572"/><stop offset="100%" stop-color="#0F2342"/></linearGradient></defs><rect x="4" y="2.5" width="16" height="19" rx="3" fill="url(#iBrC)"/><path d="M4 17.5A2 2 0 0 1 6 15.5h14v3.5a2.5 2.5 0 0 1-2.5 2.5H6a2 2 0 0 1-2-2Z" fill="#FBF7EC"/><path d="M8.5 6.8h7M8.5 10.3h4.8" stroke="#ECDBA2" stroke-width="1.6" stroke-linecap="round"/><path d="M15.5 2.5h2.5v6l-1.25-1.1L15.5 8.5Z" fill="#C9A652"/></svg></span>
             <span class="act-title">브로셔 전달</span>
             <span class="act-sub">자료·소개 · +1점</span>
           </button>
           <button type="button" class="action-btn" data-action="demo">
+            <span class="xp-pill xp-green" aria-hidden="true">+3P</span>
             <span class="act-icon" aria-hidden="true"><svg class="ico3d" viewBox="0 0 24 24"><defs><linearGradient id="iPtScr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F5E8BE"/><stop offset="100%" stop-color="#C9A652"/></linearGradient><linearGradient id="iPtFrm" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#254572"/><stop offset="100%" stop-color="#0F2342"/></linearGradient></defs><rect x="2" y="3" width="20" height="14" rx="2.8" fill="url(#iPtFrm)"/><rect x="3.8" y="4.8" width="16.4" height="10.4" rx="1.4" fill="url(#iPtScr)"/><path d="M10.2 7.8l4.4 2.2-4.4 2.2Z" fill="#0F2342"/><rect x="10.6" y="17" width="2.8" height="3.2" fill="#C9A652"/><rect x="7.5" y="19.6" width="9" height="1.8" rx="0.9" fill="#ECDBA2"/></svg></span>
             <span class="act-title">데모·PT 요청</span>
             <span class="act-sub">영업 연결 · +3점</span>
@@ -4963,7 +5450,7 @@
           </div>
           <span class="field-badge muted">필수 1개</span>
         </div>
-        <div class="verify-box">          <div style="display:grid;grid-template-columns:1.25fr 0.95fr;gap:8px;margin-top:0;">
+        <div class="verify-box">          <div id="contactFieldGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:0;">
             <select id="contactDeptSelect" style="width:100%;height:44px;padding:0 10px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);font-size:14px;font-family:inherit;box-shadow:inset 0 2px 4px rgba(11,44,122,0.04);">
               <option value="">병원 부서</option>
               <option value="진단검사의학과">진단검사의학과</option>
@@ -4975,6 +5462,11 @@
               <option value="구매·자재팀">구매·자재팀</option>
               <option value="원무·행정">원무·행정</option>
               <option value="간호부">간호부</option>
+              <option value="직접입력">기타 (직접 입력)</option>
+            </select>
+            <select id="contactPartSelect" style="width:100%;height:44px;padding:0 10px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);font-size:14px;font-family:inherit;box-shadow:inset 0 2px 4px rgba(11,44,122,0.04);">
+              <option value="">파트</option>
+              <option value="공통/기타">공통/기타</option>
               <option value="직접입력">기타 (직접 입력)</option>
             </select>
             <select id="contactRankSelect" style="width:100%;height:44px;padding:0 10px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--ink);font-size:14px;font-family:inherit;box-shadow:inset 0 2px 4px rgba(11,44,122,0.04);">
@@ -4992,6 +5484,7 @@
             </select>
           </div>
           <input id="contactDeptCustom" type="text" placeholder="병원 부서명 직접 입력" autocomplete="off" style="display:none;">
+          <input id="contactPartCustom" type="text" placeholder="파트 직접 입력 (예: 생화학 파트)" autocomplete="off" style="display:none;">
           <input id="contactRankCustom" type="text" placeholder="직급 직접 입력" autocomplete="off" style="display:none;">
 
           <div id="contactMethodGroup" class="cm-group" style="margin-top:10px;">
@@ -5000,7 +5493,7 @@
           </div>
           <label class="consent-box" for="consentCheck">
             <input id="consentCheck" type="checkbox">
-            <span>영업팀 연락 목적 <strong>구두 동의를 확인</strong>했어요.<br><small>“영업팀 담당자가 자료·데모 안내로<br>연락드려도 괜찮으실까요?”</small></span>
+            <span><strong class="consent-main">영업팀 연락 목적 구두 동의 확인</strong><br><small>“영업팀 담당자가 자료·데모 안내로<br>연락드려도 괜찮으실까요?”</small></span>
           </label>
 
         </div>
@@ -5454,6 +5947,8 @@
   var locBtn = document.getElementById("locBtn");
   var contactDeptSelect = document.getElementById("contactDeptSelect");
   var contactDeptCustom = document.getElementById("contactDeptCustom");
+  var contactPartSelect = document.getElementById("contactPartSelect");
+  var contactPartCustom = document.getElementById("contactPartCustom");
   var contactRankSelect = document.getElementById("contactRankSelect");
   var contactRankCustom = document.getElementById("contactRankCustom");
   var contactMethod = "";
@@ -5486,6 +5981,42 @@
   var sheetBody = document.getElementById("sheetBody");
 
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  // 캐치 번호: FC-MMDD-XXXX (혼동되는 O, I, 0, 1 제외, 중복 없는 번호로 생성)
+  var CATCH_CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  function generateCatchCode(dateObj) {
+    var d = dateObj instanceof Date ? dateObj : new Date();
+    var mm = pad(d.getMonth() + 1);
+    var dd = pad(d.getDate());
+    var used = {};
+    try {
+      loadLeads().forEach(function (x) {
+        if (x && x.catchCode) used[String(x.catchCode).toUpperCase()] = true;
+      });
+    } catch (e) {}
+    for (var attempt = 0; attempt < 30; attempt++) {
+      var code = "FC-" + mm + dd + "-";
+      for (var i = 0; i < 4; i++) code += CATCH_CODE_ALPHABET.charAt(Math.floor(Math.random() * CATCH_CODE_ALPHABET.length));
+      if (!used[code]) return code;
+    }
+    var seed = Date.now() % 1048576;
+    var tail = "";
+    for (var j = 0; j < 4; j++) { tail = CATCH_CODE_ALPHABET.charAt(seed % CATCH_CODE_ALPHABET.length) + tail; seed = Math.floor(seed / CATCH_CODE_ALPHABET.length); }
+    return "FC-" + mm + dd + "-" + tail;
+  }
+  function contactSummary(x) {
+    if (!x) return "";
+    var parts = [];
+    if (x.contactDept) parts.push(x.contactDept);
+    if (x.contactPart) parts.push(x.contactPart);
+    if (x.contactRank) parts.push(x.contactRank);
+    if (x.contactName) parts.push(x.contactName);
+    if (x.contactPhone) parts.push(x.contactPhone);
+    if (parts.length) return parts.join(" / ");
+    return String(x.contact || "").replace(/·/g, "/").trim();
+  }
+  function actionLabelFriendly(x) {
+    return entryActionLabel(x).replace(/·/g, "/");
+  }
   function currentMonthKey() {
     var d = new Date();
     return d.getFullYear() + "-" + pad(d.getMonth() + 1);
@@ -5724,6 +6255,49 @@
     return contactDeptSelect.value || "";
   }
 
+  function getContactPart() {
+    if (!contactPartSelect) return "";
+    if (contactPartSelect.value === "직접입력") return (contactPartCustom ? contactPartCustom.value.trim() : "");
+    return contactPartSelect.value || "";
+  }
+
+  // 부서별 파트 목록 (진단검사의학·미생물·분자진단·POCT·LIS/인터페이스 등 ACK 현장 기준)
+  var CONTACT_PART_MAP = {
+    "진단검사의학과": ["생화학 파트", "혈액학 파트", "혈액은행 파트", "미생물 파트", "분자진단 파트", "세포유전 파트", "면역혈청 파트", "요검사 파트", "POCT 파트", "채혈실", "공통/기타"],
+    "병리과": ["조직병리 파트", "세포병리 파트", "분자병리 파트", "면역조직화학 파트", "공통/기타"],
+    "핵의학과": ["체외검사 파트", "영상 파트", "치료실", "공통/기타"],
+    "영상의학과": ["진단방사선 파트", "CT/MRI 파트", "초음파 파트", "인터벤션 파트", "공통/기타"],
+    "전산실·정보팀": ["LIS/인터페이스 파트", "EMR/인터페이스 파트", "의료정보 파트", "네트워크/보안 파트", "공통/기타"],
+    "의공학과": ["의료장비 파트", "계측/정비 파트", "IT 융합 파트", "공통/기타"],
+    "구매·자재팀": ["시약/소모품 파트", "의료장비 구매 파트", "계약/입찰 파트", "물류/자재 파트", "공통/기타"],
+    "원무·행정": ["원무 파트", "진료지원 파트", "총무 파트", "공통/기타"],
+    "간호부": ["병동 파트", "외래 파트", "중환자 파트", "감염관리 파트", "공통/기타"]
+  };
+
+  function refreshContactPartOptions(deptVal, selected) {
+    if (!contactPartSelect) return;
+    var mapped = (deptVal && CONTACT_PART_MAP[deptVal]) ? CONTACT_PART_MAP[deptVal] : null;
+    var list = mapped ? mapped.slice() : ["공통/기타"];
+    var html = '<option value="">' + (mapped ? "파트 선택" : "파트") + '</option>';
+    list.forEach(function (p) {
+      html += '<option value="' + escapeHtml(p) + '">' + escapeHtml(p) + '</option>';
+    });
+    html += '<option value="직접입력">기타 (직접 입력)</option>';
+    contactPartSelect.innerHTML = html;
+    var hasSelected = false;
+    if (selected) {
+      for (var i = 0; i < contactPartSelect.options.length; i++) {
+        if (contactPartSelect.options[i].value === selected) { hasSelected = true; break; }
+      }
+    }
+    contactPartSelect.value = hasSelected ? selected : "";
+    var isCustom = contactPartSelect.value === "직접입력";
+    if (contactPartCustom) {
+      contactPartCustom.style.display = isCustom ? "block" : "none";
+      if (!isCustom) contactPartCustom.value = "";
+    }
+  }
+
   function getContactRank() {
     if (!contactRankSelect) return "";
     if (contactRankSelect.value === "직접입력") return (contactRankCustom ? contactRankCustom.value.trim() : "");
@@ -5751,12 +6325,27 @@
         contactDeptCustom.style.display = isCustom ? "block" : "none";
         if (isCustom) contactDeptCustom.focus();
       }
+      refreshContactPartOptions(isCustom ? "" : contactDeptSelect.value, "");
       updateFormState();
     });
   }
   if (contactDeptCustom) {
     contactDeptCustom.addEventListener("input", updateFormState);
   }
+  if (contactPartSelect) {
+    contactPartSelect.addEventListener("change", function () {
+      var isCustom = contactPartSelect.value === "직접입력";
+      if (contactPartCustom) {
+        contactPartCustom.style.display = isCustom ? "block" : "none";
+        if (isCustom) contactPartCustom.focus();
+      }
+      updateFormState();
+    });
+  }
+  if (contactPartCustom) {
+    contactPartCustom.addEventListener("input", updateFormState);
+  }
+  refreshContactPartOptions("", "");
 
   cmBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -6107,7 +6696,37 @@
     listEl.innerHTML = html;
   }
 
+  function updateStampProgress() {
+    var s1 = document.getElementById("stampSlot1");
+    var s2 = document.getElementById("stampSlot2");
+    var s3 = document.getElementById("stampSlot3");
+    var helper = document.getElementById("stampHelper");
+    if (!s1 || !s2 || !s3 || !helper) return;
+    var hasInfo = Boolean(selectedEmployee && selectedEmployee.name && selectedHospital);
+    var hasSol = selectedSolutions.length > 0;
+    var hasProof = Boolean(proofLocation) || (Boolean(consentCheck && consentCheck.checked) && Boolean(contactMethod));
+    var ready = selectedActions.length > 0 && hasProof;
+    s1.classList.toggle("on", hasInfo);
+    s2.classList.toggle("on", hasSol);
+    s3.classList.toggle("on", ready);
+    var count = (hasInfo ? 1 : 0) + (hasSol ? 1 : 0) + (ready ? 1 : 0);
+    if (count >= 3) {
+      helper.textContent = "준비 완료! 캐치 버튼을 누르세요!";
+      helper.classList.add("all-done");
+    } else if (count === 2) {
+      helper.textContent = "별 1개만 더 모으면 완료!";
+      helper.classList.remove("all-done");
+    } else if (count === 1) {
+      helper.textContent = "별 2개만 더 모으면 완료!";
+      helper.classList.remove("all-done");
+    } else {
+      helper.textContent = "등록자와 병원을 고르면 첫 별을 받아요!";
+      helper.classList.remove("all-done");
+    }
+  }
+
   function updateFormState() {
+    updateStampProgress();
     renderBrochures();
     var hasEmp = Boolean(selectedEmployee && selectedEmployee.name);
     var hasProof = Boolean(proofLocation) || (Boolean(consentCheck && consentCheck.checked) && Boolean(contactMethod));
@@ -6437,23 +7056,34 @@
       var isV1 = stVal === "verified_1" || (stVal === "verified" && entryScore(item) === 1);
       var isV3 = stVal === "verified_3" || (stVal === "verified" && entryScore(item) === 3);
       var isRej = stVal === "rejected";
-      var badgeCls = isLv2 ? "lead-badge lv2" : "lead-badge";
-      var badgeTxt = entryActionLabel(item) + (cPts > 0 ? (" · " + cPts + "점 인정") : (isRej ? " · 미인정" : (" · 대기 최대 " + entryScore(item) + "점")));
+      var statusBadge = isRej
+        ? '<span class="lead-status-badge st-rejected">미인정</span>'
+        : (isV3
+          ? '<span class="lead-status-badge st-verified">3점 인정</span>'
+          : (isV1
+            ? '<span class="lead-status-badge st-verified1">1점 인정</span>'
+            : '<span class="lead-status-badge st-pending">확인 대기 (최대 ' + entryScore(item) + '점)</span>'));
       var confirmDel = pendingDeleteKey === item._key;
       var hasLoc = item.location && typeof item.location.lat === "number";
       var empLabel = item.employeeName
-        ? item.employeeName + (item.employeeTeam ? " · " + item.employeeTeam : "")
+        ? item.employeeName + (item.employeeRank ? " " + item.employeeRank : "") + (item.employeeTeam ? " (" + item.employeeTeam + ")" : "")
         : "등록자 미기재";
+      var actTxt = actionLabelFriendly(item);
+      var contactTxt = contactSummary(item);
+      var infoRows = ''
+        + '<div class="li-row"><span class="li-k">등록자</span><span class="li-v">' + escapeHtml(empLabel) + '</span></div>'
+        + '<div class="li-row"><span class="li-k">관심 솔루션</span><span class="li-v">' + escapeHtml((item.solutions || []).join(", ") || "미선택") + '</span></div>'
+        + '<div class="li-row"><span class="li-k">현장 활동</span><span class="li-v">' + escapeHtml(actTxt) + '</span></div>'
+        + (contactTxt ? '<div class="li-row"><span class="li-k">담당자</span><span class="li-v">' + escapeHtml(contactTxt) + '</span></div>' : '')
+        + (item.memo ? '<div class="li-row"><span class="li-k">메모</span><span class="li-v">' + escapeHtml(item.memo) + '</span></div>' : '');
 
       html += '<article class="lead-item">'
-        + '<div class="lead-top">'
         + '<div class="lead-hospital">' + escapeHtml(item.hospital) + '</div>'
-        + '<div class="badge-group"><span class="' + badgeCls + '">' + badgeTxt + '</span></div>'
+        + '<div class="lead-meta-row">'
+        + (item.catchCode ? '<span class="catch-code-pill">' + escapeHtml(item.catchCode) + '</span>' : '')
+        + statusBadge
         + '</div>'
-        + '<div class="lead-contact" style="color:var(--teal);font-weight:700;">등록자: ' + escapeHtml(empLabel) + '</div>'
-        + '<div class="lead-tags">' + escapeHtml((item.solutions || []).join(", ")) + '</div>'
-        + (item.contact ? '<div class="lead-contact">병원 담당자: ' + escapeHtml(item.contact) + '</div>' : '')
-        + (item.memo ? '<div class="lead-memo">' + escapeHtml(item.memo) + '</div>' : '')
+        + '<div class="lead-info-grid">' + infoRows + '</div>'
         + '<div class="evidence-row">'
         + (item.photo ? '<img class="evidence-thumb" src="' + item.photo + '" alt="증빙 사진"><span class="evidence-pill ok">증빙 사진 있음</span>' : '')
         + (hasLoc ? '<button type="button" class="evidence-pill ok map-open-btn" data-lat="' + item.location.lat.toFixed(6) + '" data-lng="' + item.location.lng.toFixed(6) + '" data-hosp="' + escapeHtml(item.hospital || "") + '">📍 지도 보기</button>' : '')
@@ -6967,6 +7597,7 @@
 
   submitBtn.addEventListener("click", function () {
     var cDept = getContactDept();
+    var cPart = getContactPart();
     var cRank = getContactRank();
     var cName = "";
     var cPhone = "";
@@ -6975,8 +7606,11 @@
     if (!selectedEmployee || !selectedEmployee.name || !selectedHospital || !selectedSolutions.length || !selectedActions.length || !hasProof) return;
 
     var id = Date.now() + "_" + Math.floor(Math.random() * 1000);
+    var nowDate = new Date();
+    var nowIso = nowDate.toISOString();
     var entry = {
       id: id,
+      catchCode: generateCatchCode(nowDate),
       employeeName: selectedEmployee.name,
       employeeRank: selectedEmployee.rank || "",
       employeeTeam: selectedEmployee.dept || "",
@@ -6985,18 +7619,19 @@
       action: selectedActions[0] || "",
       actions: selectedActions.slice(),
       contactDept: cDept,
+      contactPart: cPart,
       contactRank: cRank,
       contactMethod: contactMethodLabel(contactMethod),
       officeTel: cPhone,
       consentVerified: cConsent,
       contactName: cName,
       contactPhone: cPhone,
-      contact: [cDept, cRank, cName, cPhone].filter(Boolean).join(" / "),
+      contact: [cDept, cPart, cRank, cName, cPhone].filter(Boolean).join(" / "),
       memo: memoInput.value.trim(),
       photo: "",
       location: proofLocation,
       status: "pending",
-      createdAt: new Date().toISOString()
+      createdAt: nowIso
     };
 
     var leadKey = KEY_PREFIX + id;
@@ -7016,6 +7651,9 @@
       setHospital("");
       if (contactDeptSelect) contactDeptSelect.value = "";
       if (contactDeptCustom) { contactDeptCustom.value = ""; contactDeptCustom.style.display = "none"; }
+      if (contactPartSelect) contactPartSelect.value = "";
+      if (contactPartCustom) { contactPartCustom.value = ""; contactPartCustom.style.display = "none"; }
+      refreshContactPartOptions("", "");
       if (contactRankSelect) contactRankSelect.value = "";
       if (contactRankCustom) { contactRankCustom.value = ""; contactRankCustom.style.display = "none"; }
       contactMethod = "";
@@ -7040,7 +7678,7 @@
       updateSummaryAndList();
       updateFormState();
 
-      if (window.showCheerToast) window.showCheerToast();
+      if (window.showCheerToast) window.showCheerToast(entry.catchCode);
       else showToast("접수됐어요 (확인 대기) · 영업팀 확인 후 최종 인정돼요");
     }
 
@@ -7076,7 +7714,7 @@
       showToast("다운로드할 등록 내역이 없어요");
       return;
     }
-    var header = ["등록일시", "등록자", "직급", "소속팀", "방문병원", "관심솔루션", "현장액션", "점수", "인정점수", "병원담당자부서", "병원담당자직급", "병원담당자성함", "병원담당자연락처", "연락전달방식", "병원대표내선", "구두동의확인", "증빙사진", "위치좌표", "지도링크", "확인상태", "메모"];
+    var header = ["등록일시", "캐치번호", "등록자", "직급", "소속팀", "방문병원", "관심솔루션", "현장액션", "점수", "인정점수", "병원담당자부서", "병원담당자파트", "병원담당자직급", "병원담당자성함", "병원담당자연락처", "연락전달방식", "병원대표내선", "구두동의확인", "증빙사진", "위치좌표", "지도링크", "확인상태", "메모"];
     var lines = [header.map(csvCell).join(",")];
     rowsData.forEach(function (x) {
       var act = entryActionLabel(x);
@@ -7086,6 +7724,7 @@
         : "";
       var row = [
         formatDateShort(x.createdAt),
+        x.catchCode || "",
         x.employeeName || "미기재",
         x.employeeRank || "",
         x.employeeTeam || "",
@@ -7095,9 +7734,10 @@
         entryScore(x),
         confirmedScore(x),
         x.contactDept || "",
+        x.contactPart || "",
         x.contactRank || "",
-        x.contactName || (x.contact && x.contact.indexOf(" / ") !== -1 ? x.contact.split(" / ")[0] : (x.contact || "")),
-        x.contactPhone || (x.contact && x.contact.indexOf(" / ") !== -1 ? x.contact.split(" / ").slice(1).join(" / ") : ""),
+        x.contactName || "",
+        x.contactPhone || x.officeTel || "",
         x.contactMethod || "",
         x.officeTel || "",
         x.consentVerified ? "확인" : "",
@@ -7203,6 +7843,7 @@
 
       out.push("");
       out.push((i + 1) + ". " + (x.hospital || "병원 미기재"));
+      if (x.catchCode) out.push("   캐치 번호: " + x.catchCode);
       out.push("   등록자: " + who);
       out.push("   일시: " + formatDateShort(x.createdAt));
       out.push("   액션: " + actTxt);
@@ -8119,8 +8760,17 @@
 <div id="cheerToast" role="status" aria-live="polite">
   <span class="cheer-ring" aria-hidden="true"></span><img src="star-cheer.webp" alt="캐치 완료 축하 별">
   <div>
+    <div class="ct-stamp-badge">⭐ 스탬프 완성!</div>
     <div class="ct-title">캐치 완료!</div>
     <div class="ct-sub">영업팀 확인 후 인정돼요</div>
+    <div id="cheerCodeBox">
+      <div class="ct-code-label">캐치 번호</div>
+      <div class="ct-code-row">
+        <span id="cheerCodeText" class="ct-code">—</span>
+        <button type="button" id="cheerCodeCopy" class="ct-copy-btn">번호 복사</button>
+      </div>
+      <div class="ct-code-hint">명함 전달 시 카톡에 이 번호를 함께 보내 주세요.</div>
+    </div>
     <div class="ct-tap">화면을 누르면 닫혀요</div>
   </div>
 </div>
@@ -8133,10 +8783,16 @@
     if (el) el.classList.remove("show");
     if (bd) bd.classList.remove("show");
   }
-  window.showCheerToast = function () {
+  window.showCheerToast = function (catchCode) {
     var el = document.getElementById("cheerToast");
     var bd = document.getElementById("cheerBackdrop");
     if (!el) return;
+    var box = document.getElementById("cheerCodeBox");
+    var txt = document.getElementById("cheerCodeText");
+    var cbtn = document.getElementById("cheerCodeCopy");
+    if (box) box.style.display = "block";
+    if (txt) txt.textContent = catchCode ? String(catchCode) : "—";
+    if (cbtn) { cbtn.textContent = "번호 복사"; cbtn.classList.remove("copied"); }
     if (bd) bd.classList.add("show");
     el.classList.remove("show");
     void el.offsetWidth;
@@ -8144,9 +8800,59 @@
     if (typeof window.launchCheerFireworks === "function") window.launchCheerFireworks();
     clearTimeout(tTimer); /* 화면을 직접 눌러야 닫히도록 자동 닫힘 제거 */
   };
+
+  function legacyCopyText(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.left = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return !!ok;
+    } catch (e) {
+      return false;
+    }
+  }
+  function copyCatchCodeText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopyText(text); });
+    }
+    return Promise.resolve(legacyCopyText(text));
+  }
+  var codeCopyTimer = null;
+  var codeCopyBtn = document.getElementById("cheerCodeCopy");
+  if (codeCopyBtn) {
+    codeCopyBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var codeEl = document.getElementById("cheerCodeText");
+      var code = codeEl ? (codeEl.textContent || "").trim() : "";
+      if (!code || code === "—") return;
+      copyCatchCodeText(code).then(function (ok) {
+        codeCopyBtn.textContent = ok ? "복사됨 ✓" : "복사 실패";
+        codeCopyBtn.classList.toggle("copied", !!ok);
+        if (typeof window.showToast === "function") showToast(ok ? "캐치 번호를 복사했어요" : "복사하지 못했어요. 번호를 길게 눌러 복사해 주세요");
+        clearTimeout(codeCopyTimer);
+        codeCopyTimer = setTimeout(function () {
+          codeCopyBtn.textContent = "번호 복사";
+          codeCopyBtn.classList.remove("copied");
+        }, 1800);
+      });
+    });
+  }
+
   document.addEventListener("click", function (e) {
     var el = document.getElementById("cheerToast");
     var bd = document.getElementById("cheerBackdrop");
+    var cbtn = document.getElementById("cheerCodeCopy");
+    if (cbtn && (e.target === cbtn || cbtn.contains(e.target))) return;
     if ((el && el.contains(e.target)) || (bd && e.target === bd)) hideCheer();
   });
 
