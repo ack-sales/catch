@@ -6604,11 +6604,7 @@
   .evo-modal { z-index: 1300 !important; }
   .evo-sheet { max-width: 400px !important; padding: 18px 14px 15px !important; }
   .evo-now {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 4px 8px !important;
+    display: block !important;
     margin: 0 0 16px !important;
     padding: 10px 12px !important;
     border-radius: 14px !important;
@@ -6623,6 +6619,9 @@
   }
   .evo-now b { color: #1348B5 !important; font-weight: 900 !important; }
   .evo-now .evo-now-sep { color: #A9C2E2 !important; font-weight: 900 !important; }
+  .evo-now-line { display: block !important; }
+  .evo-now-next { display: block !important; margin-top: 3px !important; font-size: 12px !important; color: #3C66A0 !important; }
+  .evo-now-next b { color: #1D65DA !important; }
   .evo-grid {
     display: grid !important;
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
@@ -6651,8 +6650,8 @@
     box-shadow: 0 4px 0 #1D65DA, 0 10px 18px rgba(29, 101, 218, 0.24) !important;
     transform: translateY(-3px) !important;
   }
-  .evo-card.is-locked .evo-thumb img { filter: saturate(0.5) brightness(0.9) !important; opacity: 0.6 !important; }
-  .evo-card.is-locked .evo-name, .evo-card.is-locked .evo-lv { opacity: 0.68 !important; }
+  .evo-card.is-locked .evo-thumb img { filter: saturate(0.8) brightness(0.98) !important; opacity: 0.82 !important; }
+  .evo-card.is-locked .evo-name, .evo-card.is-locked .evo-lv { opacity: 0.84 !important; }
   .evo-thumb {
     position: relative !important;
     width: 100% !important;
@@ -6707,10 +6706,12 @@
 
   /* 캐치 완료 팝업: 진화 완료 알림 */
   #cheerToast .ct-evo-pill {
-    display: inline-flex !important;
+    display: flex !important;
+    width: fit-content !important;
+    max-width: 100% !important;
     align-items: center !important;
     justify-content: center !important;
-    margin: 0 auto 4px !important;
+    margin: 0 auto 5px !important;
     padding: 6px 14px !important;
     border-radius: 999px !important;
     background: linear-gradient(180deg, #9B6BF2 0%, #6D3BD4 58%, #5527AE 100%) !important;
@@ -8390,13 +8391,15 @@
     grid.innerHTML = html;
     if (nowEl) {
       if (!st.hasEmp) {
-        nowEl.innerHTML = '등록자를 선택하면 내 진화 단계가 여기에 표시돼요. 별을 모아 <b>Lv.4 마스터</b>까지 진화해 보세요!';
+        nowEl.innerHTML = '<span class="evo-now-line">등록자를 선택하면 내 진화 단계가 여기에 표시돼요. 별을 모아 <b>Lv.4 마스터</b>까지 진화해 보세요!</span>';
       } else if (st.tierIdx >= 3) {
-        nowEl.innerHTML = '지금 <b>' + tierLabelFor(st.tierIdx) + '</b> <span class="evo-now-sep">|</span> 이번 분기 <b>' + st.total + '건</b> <span class="evo-now-sep">|</span> 👑 최고 등급 달성! (' + st.boards + '판 완성)';
+        nowEl.innerHTML = '<span class="evo-now-line">지금 <b>' + tierLabelFor(st.tierIdx) + '</b> <span class="evo-now-sep">|</span> 이번 분기 <b>' + st.total + '건</b></span>'
+          + '<span class="evo-now-next">👑 최고 등급 달성! (' + st.boards + '판 완성)</span>';
       } else {
         var nextIdx = st.tierIdx + 1;
         var nextMin = TIER_STAGES[nextIdx].lv === 2 ? 5 : (TIER_STAGES[nextIdx].lv === 3 ? 10 : 15);
-        nowEl.innerHTML = '지금 <b>' + tierLabelFor(st.tierIdx) + '</b> <span class="evo-now-sep">|</span> 이번 분기 <b>' + st.total + '건</b> <span class="evo-now-sep">|</span> ' + tierLabelFor(nextIdx) + ' 진화까지 <b>' + (nextMin - st.total) + '건</b>';
+        nowEl.innerHTML = '<span class="evo-now-line">지금 <b>' + tierLabelFor(st.tierIdx) + '</b> <span class="evo-now-sep">|</span> 이번 분기 <b>' + st.total + '건</b></span>'
+          + '<span class="evo-now-next">' + tierLabelFor(nextIdx) + ' 진화까지 <b>' + (nextMin - st.total) + '건</b></span>';
       }
     }
   }
