@@ -36,7 +36,8 @@
     }
 
     function attachAdminPin(body) {
-      if (adminPinMemory && body && body.adminPin === undefined) {
+      // 비밀번호 변경 요청에는 세션 관리자 비밀번호를 붙이지 않습니다. (마스터 비밀번호만 서버로 전송)
+      if (adminPinMemory && body && body.adminPin === undefined && body.op !== "change_pin") {
         body.adminPin = adminPinMemory;
       }
       return body;
@@ -3594,10 +3595,12 @@
     z-index: 5 !important;
   }
   .hero-star-peek {
-    top: -26px !important;
-    right: -4px !important;
     width: 92px !important;
+    height: auto !important;
+    top: -26px !important;
+    right: -22px !important;
     z-index: 6 !important;
+    filter: drop-shadow(0 6px 10px rgba(8, 20, 44, 0.28)) !important;
   }
 
   /* === POLISH: 고급 펄 스튜디오 입체 배경 (은은한 골드·네이비 빛감 + 미세 도트) === */
@@ -4769,7 +4772,7 @@
     <section id="view-form" class="view active">
       <!-- 상단 비주얼 KPI 대시보드 배너 -->
       <div class="hero-dash">
-        <img src="star-peek.webp" class="hero-star-peek" alt="">
+        <img src="star-peek.webp?v=2" class="hero-star-peek" alt="">
         <img class="hero-dash-bg" src="slides/01.webp" alt="">
         <svg class="hero-ecg-svg" viewBox="0 0 140 120" fill="none" aria-hidden="true">
           <circle cx="84" cy="58" r="38" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.65)" stroke-width="2.2"/>
@@ -5059,11 +5062,13 @@
         <div id="empPinMgrSelected" hidden style="margin-top:8px;padding:9px 11px;border-radius:11px;background:#FBF7EC;border:1px solid #DFC98A;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;"></div>
       </div>
       <div id="pinChangeBox" hidden style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px;margin-bottom:10px;">
-        <div style="display:flex;gap:8px;align-items:center;">
-          <input id="pinNewInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="새 번호 (4자리 이상)" style="flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--border-strong);font-size:14px;background:var(--bg);color:var(--text);" />
-          <button type="button" id="pinSaveBtn" style="min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--teal);color:#FFFFFF;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">저장</button>
+        <div style="display:grid;gap:8px;">
+          <input id="pinMasterInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="마스터 비밀번호" style="width:100%;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--border-strong);font-size:14px;background:var(--bg);color:var(--text);" />
+          <input id="pinNewInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="새 일반 비밀번호 (4~8자리)" style="width:100%;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--border-strong);font-size:14px;background:var(--bg);color:var(--text);" />
+          <button type="button" id="pinSaveBtn" style="min-height:40px;padding:0 14px;border-radius:10px;border:0;background:var(--teal);color:#FFFFFF;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">변경</button>
         </div>
         <p id="pinChangeMsg" style="margin:6px 0 0;font-size:12px;color:var(--muted);"></p>
+        <p style="margin:6px 0 0;font-size:12px;line-height:1.45;color:var(--muted);">일반 비밀번호 변경은 마스터 비밀번호가 필요해요. 마스터 비밀번호는 Google Apps Script에서만 바꿀 수 있어요.</p>
       </div>
       <div class="summary-box">
         <div class="summary-row">
@@ -6544,6 +6549,7 @@
   var listLockBtn = document.getElementById("listLockBtn");
   var pinChangeToggle = document.getElementById("pinChangeToggle");
   var pinChangeBox = document.getElementById("pinChangeBox");
+  var pinMasterInput = document.getElementById("pinMasterInput");
   var pinNewInput = document.getElementById("pinNewInput");
   var pinSaveBtn = document.getElementById("pinSaveBtn");
   var pinChangeMsg = document.getElementById("pinChangeMsg");
@@ -6564,6 +6570,8 @@
     if (b) b.clearAdminPin();
     try { sessionStorage.removeItem(PIN_SESSION); } catch (err) {}
     if (pinChangeBox) pinChangeBox.hidden = true;
+    if (pinMasterInput) pinMasterInput.value = "";
+    if (pinNewInput) pinNewInput.value = "";
     var mgrBoxHide = document.getElementById("empPinMgrBox");
     if (mgrBoxHide) mgrBoxHide.hidden = true;
     renderLockState();
@@ -6848,30 +6856,48 @@
     pinChangeToggle.addEventListener("click", function () {
       pinChangeBox.hidden = !pinChangeBox.hidden;
       pinChangeMsg.textContent = "";
-      if (!pinChangeBox.hidden) pinNewInput.focus();
+      if (!pinChangeBox.hidden) {
+        pinMasterInput.value = "";
+        pinNewInput.value = "";
+        pinMasterInput.focus();
+      }
     });
   }
   if (pinSaveBtn) {
     pinSaveBtn.addEventListener("click", function () {
+      var master = (pinMasterInput.value || "").trim();
       var next = (pinNewInput.value || "").trim();
+      if (!master) {
+        pinChangeMsg.textContent = "마스터 비밀번호를 입력해 주세요.";
+        pinMasterInput.focus();
+        return;
+      }
       if (next.length < 4 || next.length > 8 || !/^[0-9]+$/.test(next)) {
-        pinChangeMsg.textContent = "숫자 4자리 이상 8자리 이하로 입력해 주세요.";
+        pinChangeMsg.textContent = "새 일반 비밀번호는 숫자 4자리 이상 8자리 이하로 입력해 주세요.";
+        pinNewInput.focus();
         return;
       }
       var b = getAdminBridge();
-      if (!b || !b.getAdminPin()) {
-        pinChangeMsg.textContent = "다시 잠금을 풀어 주세요.";
+      if (!b || !b.hasApi) {
+        pinChangeMsg.textContent = "서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.";
         return;
       }
       pinChangeMsg.textContent = "변경 중...";
-      b.post({ op: "change_pin", adminPin: b.getAdminPin(), newPin: next }).then(function (res) {
+      // 마스터 비밀번호는 세션 메모리에 저장하지 않고 이 요청에만 실어 보냅니다.
+      b.post({ op: "change_pin", masterPin: master, newPin: next }).then(function (res) {
         if (res && res.ok) {
           b.setAdminPin(next);
+          pinMasterInput.value = "";
           pinNewInput.value = "";
-          pinChangeMsg.textContent = "새 비밀번호로 변경됐어요!";
-          showToast("내역 잠금 비밀번호가 변경됐어요");
-        } else if (res && res.error === "unauthorized") {
-          relockAdmin("비밀번호 확인이 필요해요. 다시 잠금을 풀어 주세요.");
+          pinChangeMsg.textContent = "새 일반 비밀번호로 변경됐어요!";
+          showToast("일반 비밀번호가 변경됐어요");
+        } else if (res && res.error === "unauthorized_master") {
+          // 세션 잠금은 유지하고 마스터 비밀번호 입력만 다시 받습니다.
+          pinChangeMsg.textContent = "마스터 비밀번호가 맞지 않아요.";
+          pinMasterInput.value = "";
+          pinMasterInput.focus();
+        } else if (res && res.error === "invalid_pin") {
+          pinChangeMsg.textContent = "새 일반 비밀번호는 숫자 4자리 이상 8자리 이하로 입력해 주세요.";
         } else {
           pinChangeMsg.textContent = "변경하지 못했어요. 다시 시도해 주세요.";
         }
