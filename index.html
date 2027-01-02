@@ -6750,6 +6750,109 @@
     100% { transform: scale(1); opacity: 1; }
   }
 </style>
+<style id="private-progress-20270102">
+  /* ===== 개인 실적은 PIN 잠금 내 현황 보기 안에서만 표시 (2027-01-02) ===== */
+  .hero-personal .hp-empty { max-width: 100%; text-align: center; line-height: 1.35; }
+  .ct-private-hint {
+    margin: 9px auto 0 !important;
+    max-width: 280px !important;
+    padding: 6px 12px !important;
+    border-radius: 999px !important;
+    background: #EAF3FF !important;
+    border: 1px solid #C9DEFA !important;
+    color: #1A56BE !important;
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+    line-height: 1.35 !important;
+    letter-spacing: -0.02em !important;
+    word-break: keep-all !important;
+  }
+
+  /* 내 현황 보기: 개인 히어로 헤더 */
+  .my-hero {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    padding: 10px 8px 10px 12px !important;
+    margin: 0 0 10px !important;
+    border-radius: 20px !important;
+    background: linear-gradient(180deg, #FFFFFF 0%, #E7F2FF 100%) !important;
+    border: 1.5px solid #C9DEFA !important;
+    border-bottom: 4px solid #A9C8F5 !important;
+    box-shadow: 0 6px 14px rgba(29, 101, 218, 0.12), inset 0 1px 0 #FFFFFF !important;
+  }
+  .my-hero-avatar {
+    flex: 0 0 66px !important;
+    width: 66px !important;
+    height: 66px !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    background: #BFE0FF !important;
+    border: 3px solid #FFFFFF !important;
+    box-shadow: 0 0 0 2px #C9DEFA, 0 8px 14px rgba(29, 101, 218, 0.28), 0 0 18px rgba(255, 214, 122, 0.5) !important;
+  }
+  .my-hero-avatar img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    border-radius: 50% !important;
+  }
+  .my-hero-info {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 5px !important;
+  }
+  .my-hero-name {
+    max-width: 100% !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    color: #0F2A56 !important;
+    letter-spacing: -0.02em !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  .my-hero .tier-pill {
+    min-height: 28px !important;
+    padding: 0 11px !important;
+    font-size: 12.5px !important;
+    box-shadow: 0 2px 0 #9CC0EE, 0 3px 8px rgba(29, 101, 218, 0.14) !important;
+  }
+  .my-hero .tier-pill.t2 { box-shadow: 0 2px 0 #9FB0C7, 0 3px 8px rgba(59, 76, 102, 0.14) !important; }
+  .my-hero .tier-pill.t3 { box-shadow: 0 2px 0 #D19A24, 0 3px 8px rgba(209, 154, 36, 0.2) !important; }
+  .my-hero .tier-pill.t4 { box-shadow: 0 2px 0 #44219A, 0 4px 10px rgba(85, 39, 174, 0.28) !important; }
+  .my-evo-btn {
+    flex: 0 0 auto !important;
+    min-height: 38px !important;
+    padding: 0 11px !important;
+    font-size: 12px !important;
+    gap: 2px !important;
+  }
+
+  /* 내 현황 보기: KPI 2 + 3 그리드 */
+  .my-kpi-grid.my-kpi-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; margin: 0 0 8px !important; }
+  .my-kpi-grid.my-kpi-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; margin: 0 0 12px !important; }
+  .my-kpi.wait { background: linear-gradient(180deg, #FFFBF0 0%, #FFEFC9 100%) !important; border-color: #F0D68F !important; }
+  .my-kpi-v small { font-size: 11px !important; font-weight: 900 !important; margin-left: 1px !important; color: #5E7898 !important; }
+  .my-kpi.gold .my-kpi-v small { color: #8A5A00 !important; }
+  .my-kpi.wait .my-kpi-v small { color: #8A5A00 !important; }
+
+  /* 내 현황 보기 안 5칸 스탬프 보드 */
+  #myStatsBody #stampCard { margin: 0 0 12px !important; padding: 13px 8px 11px !important; border-radius: 22px !important; }
+  #myStatsBody #stampCard .stamp-title { font-size: 15.5px !important; }
+  #myStatsBody #stampCard .stamp-goal { font-size: 10px !important; padding: 3px 7px !important; }
+  #myStatsBody #stampCard .stamp-slots { gap: 2px !important; margin-top: 12px !important; }
+  #myStatsBody #stampCard .stamp-coin { width: 46px !important; height: 46px !important; }
+  #myStatsBody #stampCard .stamp-star { font-size: 22px !important; }
+  #myStatsBody #stampCard .stamp-check { width: 19px !important; height: 19px !important; font-size: 11px !important; top: -4px !important; right: -4px !important; }
+  #myStatsBody #stampCard .stamp-label { font-size: 11.5px !important; }
+  #myStatsBody #stampCard .stamp-helper { margin-top: 10px !important; padding: 8px 8px !important; font-size: 12.5px !important; line-height: 1.4 !important; word-break: keep-all !important; }
+  #myStatsBody #stampCard .stamp-note { margin-top: 6px !important; }
+</style>
 </head>
 <body>
 <img src="bg-pop.webp" alt="" class="pop-bg-img" aria-hidden="true">
@@ -6760,7 +6863,7 @@
         <span class="ack-logo-badge"><img src="ack-logo.png" alt="ACK 로고"></span>
         <h1>필드 캐치 </h1>
       </div>
-      <button type="button" id="pointPill" class="point-pill" aria-label="내 포인트 보기">
+      <button type="button" id="pointPill" class="point-pill" aria-label="내 현황 보기 열기">
         <span id="pointPillVal" class="point-pill-val">내 점수</span>
         <span class="point-coin" aria-hidden="true">P</span>
       </button>
@@ -6842,46 +6945,10 @@
           <img id="heroStarImg" src="./hero-star-catch.webp?v=1" class="hero-star-img" alt="Lv.1 루키 별 마스코트">
         </div>
         <div class="hero-dash-inner">
-          <div class="hero-greeting">반가워요! 오늘의 별을 모아봐요</div>
-          <div class="hero-tier-row">
-            <span id="heroTierPill" class="tier-pill t1">Lv.1 루키</span>
-            <button type="button" id="openEvoDexBtn" class="evo-dex-btn" aria-haspopup="dialog" aria-controls="evoDexModal">진화 도감 보기 <span class="evo-dex-arrow" aria-hidden="true">›</span></button>
-          </div>
-          <div id="heroPersonalLine" class="hero-personal"><span class="hp-empty">등록자를 고르면 내 5칸 도장판과 포인트가 열려요!</span></div>
+          <div class="hero-greeting">오늘의 캐치, 시작해 볼까요?</div>
+          <div id="heroPersonalLine" class="hero-personal"><span class="hp-empty">내 레벨, 스탬프, 포인트는 아래에서 확인해요!</span></div>
           <button type="button" id="openMyStatsBtn" class="my-stats-trigger">🔐 내 현황 보기 (4자리 확인 번호)</button>
         </div>
-      </div>
-
-      <!-- B안: 나의 캐치 스탬프 (내 누적 5건 도장판) -->
-      <div id="stampCard" class="stamp-card" aria-label="나의 캐치 스탬프">
-        <div class="stamp-head">
-          <span class="stamp-title">⭐ 나의 캐치 스탬프 <span id="stampBoardBadge" class="stamp-board-badge" hidden></span></span>
-          <span class="stamp-goal">5건 모으면 완성!</span>
-        </div>
-        <div class="stamp-slots">
-          <div class="stamp-slot" id="stampSlot1">
-            <span class="stamp-coin"><span class="stamp-star" aria-hidden="true">★</span><span class="stamp-check" aria-hidden="true">✓</span></span>
-            <span class="stamp-label">1</span>
-          </div>
-          <div class="stamp-slot" id="stampSlot2">
-            <span class="stamp-coin"><span class="stamp-star" aria-hidden="true">★</span><span class="stamp-check" aria-hidden="true">✓</span></span>
-            <span class="stamp-label">2</span>
-          </div>
-          <div class="stamp-slot" id="stampSlot3">
-            <span class="stamp-coin"><span class="stamp-star" aria-hidden="true">★</span><span class="stamp-check" aria-hidden="true">✓</span></span>
-            <span class="stamp-label">3</span>
-          </div>
-          <div class="stamp-slot" id="stampSlot4">
-            <span class="stamp-coin"><span class="stamp-star" aria-hidden="true">★</span><span class="stamp-check" aria-hidden="true">✓</span></span>
-            <span class="stamp-label">4</span>
-          </div>
-          <div class="stamp-slot" id="stampSlot5">
-            <span class="stamp-coin"><span class="stamp-star" aria-hidden="true">★</span><span class="stamp-check" aria-hidden="true">✓</span></span>
-            <span class="stamp-label">5</span>
-          </div>
-        </div>
-        <div id="stampHelper" class="stamp-helper">등록자를 선택하면 내 별 캐릭터와 도장판이 열려요!</div>
-        <div class="stamp-note">이번 분기 기준 (미인정 제외)</div>
       </div>
 
       <!-- B안 행 스타일 선택 타일 -->
@@ -7243,7 +7310,7 @@
   <div class="sheet">
     <div class="sheet-head">
       <div class="sheet-title-row">
-        <h2 id="empSheetTitle" class="sheet-title">등록자 선택<span id="empSheetCount" class="sheet-count"></span></h2>
+        <h2 id="empSheetTitle" class="sheet-title"><span id="empSheetTitleText">등록자 선택</span><span id="empSheetCount" class="sheet-count"></span></h2>
         <button type="button" id="empSheetClose" class="sheet-close">닫기</button>
       </div>
       <input id="empSearch" type="text" placeholder="이름, 직급, 부서 검색" autocomplete="off">
@@ -7537,6 +7604,7 @@
   var activeRankQuarter = "";
   var pendingPinResetName = "";
   var myStatsScope = "quarter";
+  var myStatsName = "";
   var myStatsUnlockedName = "";
   var myStatsChangingPin = false;
   var myStatsReopenAfterEmp = false;
@@ -8063,6 +8131,9 @@
   }
 
   function openEmpSheet() {
+    var titleTxt = document.getElementById("empSheetTitleText");
+    if (titleTxt) titleTxt.textContent = myStatsReopenAfterEmp ? "내 현황 이름 선택" : "등록자 선택";
+    if (empSearch) empSearch.value = "";
     empSheet.classList.add("open");
     document.body.classList.add("sheet-open");
     renderDeptStrip();
@@ -8071,6 +8142,7 @@
   function closeEmpSheet() {
     empSheet.classList.remove("open");
     document.body.classList.remove("sheet-open");
+    myStatsReopenAfterEmp = false;
   }
   function renderDeptStrip() {
     var html = "";
@@ -8109,8 +8181,7 @@
     } else {
       filtered.forEach(function (e) {
         var eIdx = EMPLOYEES.indexOf(e);
-        var sel = selectedEmployee && selectedEmployee.name === e.name && selectedEmployee.rank === e.rank && selectedEmployee.dept === e.dept ? " selected" : "";
-        html += '<button type="button" class="hosp-item' + sel + '" data-emp-idx="' + eIdx + '">'
+        html += '<button type="button" class="hosp-item" data-emp-idx="' + eIdx + '">'
           + '<span>' + escapeHtml(e.name) + ' <small style="color:var(--ink-muted);font-weight:500;">' + escapeHtml(e.rank) + '</small></span>'
           + '<span class="hosp-region">' + escapeHtml(e.dept) + '</span>'
           + '</button>';
@@ -8123,30 +8194,30 @@
       btn.addEventListener("click", function () {
         var idx = Number(btn.getAttribute("data-emp-idx"));
         var found = EMPLOYEES[idx];
-        if (found) setEmployee(found);
+        var forMyStats = myStatsReopenAfterEmp;
         closeEmpSheet();
-        if (myStatsReopenAfterEmp) {
-          myStatsReopenAfterEmp = false;
-          var myBtn = document.getElementById("openMyStatsBtn");
-          if (myBtn) myBtn.click();
+        if (forMyStats) {
+          if (found && typeof window.ackSetMyStatsName === "function") window.ackSetMyStatsName(found.name);
+          return;
         }
+        if (found) setEmployee(found);
       });
     });
     empSheetBody.querySelectorAll("[data-custom-emp]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var nm = btn.getAttribute("data-custom-emp");
-        setEmployee({ name: nm, rank: "", dept: "" });
+        var forMyStats = myStatsReopenAfterEmp;
         closeEmpSheet();
-        if (myStatsReopenAfterEmp) {
-          myStatsReopenAfterEmp = false;
-          var myBtn = document.getElementById("openMyStatsBtn");
-          if (myBtn) myBtn.click();
+        if (forMyStats) {
+          if (typeof window.ackSetMyStatsName === "function") window.ackSetMyStatsName(nm);
+          return;
         }
+        setEmployee({ name: nm, rank: "", dept: "" });
       });
     });
   }
 
-  empTrigger.addEventListener("click", openEmpSheet);
+  empTrigger.addEventListener("click", function () { myStatsReopenAfterEmp = false; openEmpSheet(); });
   empSheetClose.addEventListener("click", closeEmpSheet);
   empSheet.addEventListener("click", function (e) { if (e.target === empSheet) closeEmpSheet(); });
   empSearch.addEventListener("input", renderEmpSheetList);
@@ -8363,8 +8434,8 @@
     return { verified: verified, pending: pending };
   }
 
-  function getSelectedTierState() {
-    var empName = (selectedEmployee && selectedEmployee.name) ? String(selectedEmployee.name).trim() : "";
+  function getTierStateFor(nameOpt) {
+    var empName = String(nameOpt || "").trim();
     var total = 0;
     if (empName) total = currentQuarterEmployeeLeads(empName).length;
     var tierIdx = empName ? tierIndexForTotal(total) : 0;
@@ -8376,11 +8447,20 @@
     return { hasEmp: Boolean(empName), empName: empName, total: total, tierIdx: tierIdx, boards: boards, filled: filled };
   }
 
+  function stampHelperTextFor(st) {
+    if (!st || !st.hasEmp) return "";
+    if (st.total === 0) return "첫 캐치로 별을 모아 ‘Lv.2 캐처’로 진화시켜 보세요!";
+    if (st.tierIdx === 0) return "별 " + st.filled + "개! ‘Lv.2 캐처’ 진화까지 " + (5 - st.filled) + "개 남았어요!";
+    if (st.tierIdx === 1) return "별 " + st.filled + "개! ‘Lv.3 에이스’ 진화까지 " + (10 - st.total) + "개 남았어요!";
+    if (st.tierIdx === 2) return "별 " + st.filled + "개! ‘Lv.4 마스터’ 진화까지 " + (15 - st.total) + "개 남았어요!";
+    return "👑 최고 등급 ‘Lv.4 마스터’ 달성! (누적 " + st.total + "건 | " + st.boards + "판 완성)";
+  }
+
   function renderEvoDex() {
     var grid = document.getElementById("evoDexGrid");
     var nowEl = document.getElementById("evoDexNow");
     if (!grid) return;
-    var st = getSelectedTierState();
+    var st = getTierStateFor(myStatsUnlockedName);
     var html = "";
     for (var i = 0; i < TIER_STAGES.length; i++) {
       var s = TIER_STAGES[i];
@@ -8400,7 +8480,7 @@
     grid.innerHTML = html;
     if (nowEl) {
       if (!st.hasEmp) {
-        nowEl.innerHTML = '<span class="evo-now-line">등록자를 선택하면 내 진화 단계가 여기에 표시돼요. 별을 모아 <b>Lv.4 마스터</b>까지 진화해 보세요!</span>';
+        nowEl.innerHTML = '<span class="evo-now-line">내 현황 보기에서 이름과 확인 번호를 확인하면<br>내 진화 단계가 여기에 표시돼요.</span>';
       } else if (st.tierIdx >= 3) {
         nowEl.innerHTML = '<span class="evo-now-line">지금 <b>' + tierLabelFor(st.tierIdx) + '</b> <span class="evo-now-sep">|</span> 이번 분기 <b>' + st.total + '건</b></span>'
           + '<span class="evo-now-next">👑 최고 등급 달성! (' + st.boards + '판 완성)</span>';
@@ -8414,88 +8494,10 @@
   }
   window.ackRenderEvoDex = renderEvoDex;
 
+  // 메인 화면은 개인 실적(레벨·스탬프·포인트)을 노출하지 않는다.
+  // 내 현황 보기(PIN 잠금)가 열려 있으면 내용만 최신 상태로 다시 그린다.
   function updateStampProgress() {
-    var slots = [];
-    for (var i = 1; i <= STAMP_BOARD_SIZE; i++) slots.push(document.getElementById("stampSlot" + i));
-    var helper = document.getElementById("stampHelper");
-    var badge = document.getElementById("stampBoardBadge");
-    var pillVal = document.getElementById("pointPillVal");
-    var personal = document.getElementById("heroPersonalLine");
-    var heroImg = document.getElementById("heroStarImg");
-    var tierPill = document.getElementById("heroTierPill");
-    if (!slots[0] || !helper) return;
-
-    var st = getSelectedTierState();
-    var empName = st.empName;
-    var total = st.total;
-    var filled = st.filled;
-    var boards = st.boards;
-    var tierIdx = st.tierIdx;
-    var pts = { verified: 0, pending: 0 };
-    if (empName) pts = calcQuarterPoints(currentQuarterEmployeeLeads(empName));
-
-    // 5·10·15건 등급 승급 감지 (같은 등록자, 건수가 1 늘고 티어가 올라간 순간)
-    var prevStamp = window.__ackStampState || null;
-    var tierUpIdx = -1;
-    if (empName && prevStamp && prevStamp.name === empName && total === prevStamp.total + 1) {
-      if (tierIdx > tierIndexForTotal(prevStamp.total)) tierUpIdx = tierIdx;
-    }
-    window.__ackStampState = empName ? { name: empName, total: total } : null;
-    window.__ackTierUp = tierUpIdx;
-
-    for (var j = 0; j < slots.length; j++) {
-      if (slots[j]) slots[j].classList.toggle("on", j < filled);
-    }
-    if (badge) {
-      if (boards > 0) { badge.textContent = "🏆 " + boards + "판 완성"; badge.hidden = false; }
-      else { badge.textContent = ""; badge.hidden = true; }
-    }
-    if (pillVal) pillVal.textContent = empName ? (pts.verified + " P") : "내 점수";
-
-    var stage = TIER_STAGES[tierIdx] || TIER_STAGES[0];
-    if (heroImg) {
-      heroImg.src = stage.img;
-      heroImg.alt = stage.alt;
-    }
-    if (tierPill) {
-      tierPill.className = "tier-pill t" + stage.lv;
-      tierPill.textContent = tierLabelFor(tierIdx);
-    }
-
-    if (personal) {
-      if (!empName) {
-        personal.innerHTML = '<span class="hp-empty">등록자를 고르면 내 5칸 도장판과 포인트가 열려요!</span>';
-      } else {
-        personal.innerHTML = '<span class="hp-name">' + escapeHtml(empName) + ' 님</span>'
-          + '<span class="hp-chip verified">인정 <b>' + pts.verified + 'P</b></span>'
-          + '<span class="hp-chip pending">대기 <b>' + pts.pending + 'P</b></span>';
-      }
-    }
-
-    if (!empName) {
-      helper.textContent = "등록자를 선택하면 내 별 캐릭터와 도장판이 열려요!";
-      helper.classList.remove("all-done");
-    } else if (total === 0) {
-      helper.textContent = "첫 캐치로 별을 모아 ‘Lv.2 캐처’로 진화시켜 보세요!";
-      helper.classList.remove("all-done");
-    } else if (tierIdx === 0) {
-      helper.textContent = "별 " + filled + "개! ‘Lv.2 캐처’ 진화까지 " + (5 - filled) + "개 남았어요!";
-      helper.classList.remove("all-done");
-    } else if (tierIdx === 1) {
-      helper.textContent = "별 " + filled + "개! ‘Lv.3 에이스’ 진화까지 " + (10 - total) + "개 남았어요!";
-      helper.classList.remove("all-done");
-    } else if (tierIdx === 2) {
-      helper.textContent = "별 " + filled + "개! ‘Lv.4 마스터’ 진화까지 " + (15 - total) + "개 남았어요!";
-      helper.classList.remove("all-done");
-    } else {
-      helper.textContent = "👑 최고 등급 ‘Lv.4 마스터’ 달성! (누적 " + total + "건 | " + boards + "판 완성)";
-      helper.classList.add("all-done");
-    }
-    window.__ackStampFilled = filled;
-    window.__ackStampTotal = total;
-
-    var dexModal = document.getElementById("evoDexModal");
-    if (dexModal && dexModal.classList.contains("open")) renderEvoDex();
+    if (typeof window.ackRenderMyStatsBody === "function") window.ackRenderMyStatsBody();
   }
 
   function updateFormState() {
@@ -10071,9 +10073,10 @@
     });
   }
 
-  // Init: clear any previous test employee so 등록자 always starts clean & selectable
+  // Init: 등록자는 항상 '아직 선택 전'으로 시작 (이전 선택 자동 복원 안 함)
   try {
     sessionStorage.removeItem("ack_emp_obj");
+    if (localStorage.getItem("ack_emp_obj") !== null) localStorage.removeItem("ack_emp_obj");
   } catch (e) {}
   setEmployee(null);
 
@@ -10086,6 +10089,13 @@
     var name = customEmpName.value.trim();
     if (!name) return;
     var dept = (customEmpDept ? customEmpDept.value.trim() : "") || "직접입력";
+    if (myStatsReopenAfterEmp) {
+      closeEmpSheet();
+      customEmpName.value = "";
+      if (customEmpDept) customEmpDept.value = "";
+      if (typeof window.ackSetMyStatsName === "function") window.ackSetMyStatsName(name);
+      return;
+    }
     setEmployee({ name: name, rank: "", dept: dept });
     try { sessionStorage.setItem("ack_emp_obj", JSON.stringify({ name: name, rank: "", dept: dept })); } catch (e) {}
     customEmpName.value = "";
@@ -10272,7 +10282,7 @@
     }
 
     function currentName() {
-      return (selectedEmployee && selectedEmployee.name) ? selectedEmployee.name.trim() : "";
+      return myStatsName ? String(myStatsName).trim() : "";
     }
 
     function legacyCopyCode(text) {
@@ -10301,15 +10311,52 @@
       return Promise.resolve(legacyCopyCode(text));
     }
 
+    function closeEvoDexLayer() {
+      var dex = document.getElementById("evoDexModal");
+      if (dex) {
+        dex.classList.remove("open");
+        dex.setAttribute("aria-hidden", "true");
+      }
+    }
+
     function closeModal() {
       var e = els();
       if (e.modal) {
         e.modal.classList.remove("open");
         e.modal.setAttribute("aria-hidden", "true");
       }
+      closeEvoDexLayer();
+      myStatsName = "";
       myStatsUnlockedName = "";
       myStatsChangingPin = false;
+      myStatsReopenAfterEmp = false;
     }
+
+    function openModal(keepName) {
+      var e = els();
+      if (!e.modal) return;
+      if (!keepName) {
+        myStatsName = "";
+        myStatsScope = "quarter";
+      }
+      myStatsUnlockedName = "";
+      myStatsChangingPin = false;
+      e.modal.classList.add("open");
+      e.modal.setAttribute("aria-hidden", "false");
+      renderModal();
+    }
+
+    window.ackSetMyStatsName = function (name) {
+      myStatsName = String(name || "").trim();
+      openModal(true);
+    };
+
+    window.ackRenderMyStatsBody = function () {
+      var e = els();
+      if (!e.modal || !e.modal.classList.contains("open")) return;
+      if (!myStatsUnlockedName || myStatsUnlockedName !== currentName()) return;
+      renderModal();
+    };
 
     function bindStatic() {
       var e = els();
@@ -10317,6 +10364,13 @@
       e.modal.dataset.bound = "1";
       if (e.closeBtn) e.closeBtn.addEventListener("click", closeModal);
       e.modal.addEventListener("click", function (ev) {
+        var dx = (ev.target && ev.target.closest) ? ev.target.closest("[data-open-evo-dex]") : null;
+        if (dx) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          if (typeof window.ackOpenEvoDex === "function") window.ackOpenEvoDex();
+          return;
+        }
         var cp = (ev.target && ev.target.closest) ? ev.target.closest("[data-copy-code]") : null;
         if (cp) {
           ev.preventDefault();
@@ -10343,6 +10397,12 @@
           if (typeof openEmpSheet === "function") openEmpSheet();
         });
       }
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key !== "Escape") return;
+        var dex = document.getElementById("evoDexModal");
+        if (dex && dex.classList.contains("open")) return;
+        if (e.modal.classList.contains("open")) closeModal();
+      });
     }
 
     function renderModal() {
@@ -10353,7 +10413,7 @@
       var pickEmpBtn = e.pickEmpBtn;
       var bodyEl = e.bodyEl;
       var name = currentName();
-      if (nameText) nameText.textContent = name ? (name + "님") : "등록자를 먼저 선택해 주세요";
+      if (nameText) nameText.textContent = name ? (name + " 님") : "이름을 선택해 주세요";
       if (pickEmpBtn) pickEmpBtn.textContent = name ? "이름 변경" : "이름 선택";
 
       if (!name) {
@@ -10454,6 +10514,7 @@
         : (myStatsScope === "quarter" ? qNum + "분기 기준" : "전체 누적");
 
       var score = 0;
+      var pendingPts = 0;
       var confirmed = 0;
       var pending = 0;
       var rejected = 0;
@@ -10461,8 +10522,19 @@
         var cPts = confirmedScore(x);
         if (cPts > 0) { confirmed += 1; score += cPts; }
         else if (x.status === "rejected") rejected += 1;
-        else pending += 1;
+        else { pending += 1; pendingPts += entryScore(x); }
       });
+
+      var st = getTierStateFor(name);
+      var stage = TIER_STAGES[st.tierIdx] || TIER_STAGES[0];
+      var stampHelper = stampHelperTextFor(st);
+      var slotsHtml = "";
+      for (var si = 1; si <= STAMP_BOARD_SIZE; si++) {
+        slotsHtml += '<div class="stamp-slot' + (si <= st.filled ? " on" : "") + '" id="stampSlot' + si + '">'
+          + '<span class="stamp-coin"><span class="stamp-star" aria-hidden="true">★</span><span class="stamp-check" aria-hidden="true">✓</span></span>'
+          + '<span class="stamp-label">' + si + '</span>'
+          + '</div>';
+      }
 
       var listHtml = "";
       if (!scoped.length) {
@@ -10491,24 +10563,52 @@
         });
       }
 
-      bodyEl.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">'
+      bodyEl.innerHTML = '<div class="my-hero">'
+        + '<div class="my-hero-avatar"><img src="' + stage.img + '" alt="' + stage.alt + '"></div>'
+        + '<div class="my-hero-info">'
+        + '<div class="my-hero-name">' + escapeHtml(name) + ' 님</div>'
+        + '<span class="tier-pill t' + stage.lv + '">' + tierLabelFor(st.tierIdx) + '</span>'
+        + '</div>'
+        + '<button type="button" class="evo-dex-btn my-evo-btn" data-open-evo-dex aria-haspopup="dialog" aria-controls="evoDexModal">진화 도감 <span class="evo-dex-arrow" aria-hidden="true">›</span></button>'
+        + '</div>'
+        + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">'
         + '<span style="font-size:12.5px;font-weight:800;color:#415571;">' + escapeHtml(periodTxt) + (rejected > 0 ? ' (미인정 ' + rejected + '건)' : '') + '</span>'
         + '<div class="rank-scope-tabs">'
         + '<button type="button" class="rank-scope-btn' + (myStatsScope === 'quarter' ? ' active' : '') + '" data-my-scope="quarter">이번 분기</button>'
         + '<button type="button" class="rank-scope-btn' + (myStatsScope === 'month' ? ' active' : '') + '" data-my-scope="month">이번 달</button>'
         + '<button type="button" class="rank-scope-btn' + (myStatsScope === 'all' ? ' active' : '') + '" data-my-scope="all">전체</button>'
         + '</div></div>'
-        + '<div class="my-kpi-grid">'
-        + '<div class="my-kpi gold"><span class="my-kpi-v">' + score + '점</span><span class="my-kpi-l">인정 점수</span></div>'
-        + '<div class="my-kpi"><span class="my-kpi-v">' + scoped.length + '건</span><span class="my-kpi-l">접수 건수</span></div>'
-        + '<div class="my-kpi"><span class="my-kpi-v">' + confirmed + '건</span><span class="my-kpi-l">확인 완료</span></div>'
-        + '<div class="my-kpi"><span class="my-kpi-v">' + pending + '건</span><span class="my-kpi-l">확인 대기</span></div>'
+        + '<div class="my-kpi-grid my-kpi-2">'
+        + '<div class="my-kpi gold"><span class="my-kpi-v">' + score + '<small>P</small></span><span class="my-kpi-l">인정 점수 (P)</span></div>'
+        + '<div class="my-kpi wait"><span class="my-kpi-v">' + pendingPts + '<small>P</small></span><span class="my-kpi-l">대기 점수 (P)</span></div>'
+        + '</div>'
+        + '<div class="my-kpi-grid my-kpi-3">'
+        + '<div class="my-kpi"><span class="my-kpi-v">' + scoped.length + '<small>건</small></span><span class="my-kpi-l">접수 건수</span></div>'
+        + '<div class="my-kpi"><span class="my-kpi-v">' + confirmed + '<small>건</small></span><span class="my-kpi-l">확인 완료</span></div>'
+        + '<div class="my-kpi"><span class="my-kpi-v">' + pending + '<small>건</small></span><span class="my-kpi-l">확인 대기</span></div>'
+        + '</div>'
+        + '<div id="stampCard" class="stamp-card" aria-label="나의 캐치 스탬프">'
+        + '<div class="stamp-head">'
+        + '<span class="stamp-title">⭐ 나의 캐치 스탬프 <span id="stampBoardBadge" class="stamp-board-badge" hidden></span></span>'
+        + '<span class="stamp-goal">5건 모으면 완성!</span>'
+        + '</div>'
+        + '<div class="stamp-slots">' + slotsHtml + '</div>'
+        + '<div id="stampHelper" class="stamp-helper">' + stampHelper + '</div>'
+        + '<div class="stamp-note">이번 분기 기준 (미인정 제외)</div>'
         + '</div>'
         + '<div class="my-entry-list">' + listHtml + '</div>'
         + '<div class="my-foot-row">'
         + '<button type="button" id="myPinChgBtn" class="my-name-btn">확인 번호 변경</button>'
         + '<span style="font-size:11px;color:#6B7C93;">창을 닫으면 자동으로 잠겨요</span>'
         + '</div>';
+
+      var badgeEl = document.getElementById("stampBoardBadge");
+      if (badgeEl) {
+        if (st.boards > 0) { badgeEl.textContent = "🏆 " + st.boards + "판 완성"; badgeEl.hidden = false; }
+        else { badgeEl.textContent = ""; badgeEl.hidden = true; }
+      }
+      var helperEl = document.getElementById("stampHelper");
+      if (helperEl) helperEl.classList.toggle("all-done", st.tierIdx >= 3);
 
       bodyEl.querySelectorAll("[data-my-scope]").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -10525,28 +10625,12 @@
       }
     }
 
-    openBtn.addEventListener("click", function () {
-      var e = els();
-      if (!e.modal) return;
-      myStatsUnlockedName = "";
-      myStatsChangingPin = false;
-      e.modal.classList.add("open");
-      e.modal.setAttribute("aria-hidden", "false");
-      renderModal();
-    });
+    openBtn.addEventListener("click", function () { openModal(false); });
     var pointPillBtn = document.getElementById("pointPill");
     if (pointPillBtn) {
       pointPillBtn.addEventListener("click", function () { openBtn.click(); });
     }
   })();
-
-  renderSolutionChips();
-  updateSummaryAndList();
-  updateFormState();
-  window.addEventListener("ack-sheet-synced", function () {
-    updateSummaryAndList();
-    updateFormState();
-  });
 })();
   var mapModalEl = document.getElementById("mapModal");
   var mapCloseBtnEl = document.getElementById("mapCloseBtn");
@@ -10580,7 +10664,7 @@
       <button type="button" id="myStatsCloseBtn" class="my-close">닫기</button>
     </div>
     <div id="myStatsNameBar" class="my-name-bar">
-      <span id="myStatsNameText">등록자를 먼저 선택해 주세요</span>
+      <span id="myStatsNameText">이름을 선택해 주세요</span>
       <button type="button" id="myStatsPickEmpBtn" class="my-name-btn">이름 선택</button>
     </div>
     <div id="myStatsBody"></div>
@@ -10604,8 +10688,6 @@
 <div id="cheerToast" role="status" aria-live="polite">
   <span class="cheer-ring" aria-hidden="true"></span><img id="cheerMainImg" src="star-cheer.webp" alt="캐치 완료 축하 별">
   <div>
-    <div id="cheerEvoPill" class="ct-evo-pill" hidden>🎉 Lv.2 진화 완료!</div>
-    <div class="ct-stamp-badge">⭐ 스탬프 완성!</div>
     <div class="ct-title">캐치 완료!</div>
     <div class="ct-sub">영업팀 확인 후 인정돼요</div>
     <div id="cheerCodeBox">
@@ -10616,6 +10698,7 @@
       </div>
       <div class="ct-code-hint">명함 전달 시 카톡에 이 번호를 함께 보내 주세요.</div>
     </div>
+    <div class="ct-private-hint">내 별 스탬프와 진화 레벨은 ‘내 현황 보기’에서 확인해요!</div>
     <div class="ct-tap">화면을 누르면 닫혀요</div>
   </div>
 </div>
@@ -10635,43 +10718,11 @@
     var box = document.getElementById("cheerCodeBox");
     var txt = document.getElementById("cheerCodeText");
     var cbtn = document.getElementById("cheerCodeCopy");
-    var stampBadge = document.querySelector("#cheerToast .ct-stamp-badge");
-    if (stampBadge) {
-      var sf = window.__ackStampFilled;
-      var st = window.__ackStampTotal;
-      if (typeof st === "number" && st >= 15) {
-        stampBadge.textContent = "🏆 " + Math.floor(st / 5) + "판 완성!";
-      } else if (typeof sf === "number" && typeof st === "number" && st > 0) {
-        stampBadge.textContent = "⭐ 별 " + sf + "개!";
-      } else {
-        stampBadge.textContent = "⭐ 스탬프 적립!";
-      }
-    }
-    var evoPill = document.getElementById("cheerEvoPill");
     var mainImg = document.getElementById("cheerMainImg");
-    var tierUp = window.__ackTierUp;
-    var stages = window.ACK_TIER_STAGES || [];
-    if (evoPill) {
-      if (typeof tierUp === "number" && tierUp > 0 && stages[tierUp]) {
-        evoPill.hidden = false;
-        evoPill.className = "ct-evo-pill t" + stages[tierUp].lv;
-        evoPill.textContent = "🎉 Lv." + stages[tierUp].lv + " " + stages[tierUp].name + " 진화 완료!";
-        if (mainImg) {
-          mainImg.src = stages[tierUp].img;
-          mainImg.alt = stages[tierUp].alt;
-          mainImg.classList.add("ct-hero-evo");
-        }
-      } else {
-        evoPill.hidden = true;
-        evoPill.className = "ct-evo-pill";
-        if (mainImg) {
-          mainImg.src = "star-cheer.webp";
-          mainImg.alt = "캐치 완료 축하 별";
-          mainImg.classList.remove("ct-hero-evo");
-        }
-      }
+    if (mainImg) {
+      mainImg.src = "star-cheer.webp";
+      mainImg.alt = "캐치 완료 축하 별";
     }
-    window.__ackTierUp = -1;
     if (box) box.style.display = "block";
     if (txt) txt.textContent = catchCode ? String(catchCode) : "—";
     if (cbtn) { cbtn.textContent = "번호 복사"; cbtn.classList.remove("copied"); }
@@ -10878,7 +10929,6 @@
   // ===== 진화 도감 모달 =====
   (function initEvoDex() {
     var modal = document.getElementById("evoDexModal");
-    var openBtn = document.getElementById("openEvoDexBtn");
     var closeBtn = document.getElementById("evoDexCloseBtn");
     if (!modal) return;
     function openDex() {
@@ -10890,7 +10940,7 @@
       modal.classList.remove("open");
       modal.setAttribute("aria-hidden", "true");
     }
-    if (openBtn) openBtn.addEventListener("click", openDex);
+    window.ackOpenEvoDex = openDex;
     if (closeBtn) closeBtn.addEventListener("click", closeDex);
     modal.addEventListener("click", function (e) { if (e.target === modal) closeDex(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("open")) closeDex(); });
