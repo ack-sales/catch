@@ -5252,6 +5252,7 @@
 
   html { background: #F2F8FF !important; }
   html, body {
+    overflow-x: clip !important;
     background-color: #F5FAFF !important;
     background-image:
       radial-gradient(circle at 92% 3%, rgba(255, 214, 120, 0.30) 0%, rgba(255, 214, 120, 0) 32%),
@@ -6063,6 +6064,11 @@
 
   /* ---------- 하단 CTA ---------- */
   .submit-bar {
+    position: fixed !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    z-index: 30 !important;
     background: rgba(244, 250, 255, 0.94) !important;
     border-top: 1.5px solid #D7E7FB !important;
     backdrop-filter: blur(14px) !important;
