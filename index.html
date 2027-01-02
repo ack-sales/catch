@@ -6514,6 +6514,232 @@
     .hero-medallion, .hs-spark { animation: none !important; }
   }
 </style>
+<style id="evo-tiers-20270102">
+  /* ===== 4단계 진화(티어) + 진화 도감 (2027-01-02) ===== */
+  .hero-tier-row {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+    margin-top: 10px !important;
+  }
+  .tier-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    min-height: 34px !important;
+    padding: 0 15px !important;
+    border-radius: 999px !important;
+    font-size: 13.5px !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.01em !important;
+    white-space: nowrap !important;
+    border: 1.5px solid #A9CDF7 !important;
+    color: #1348B5 !important;
+    background: linear-gradient(180deg, #F4FAFF 0%, #D8EBFF 100%) !important;
+    box-shadow: 0 2.5px 0 #9CC0EE, 0 4px 10px rgba(29, 101, 218, 0.16) !important;
+    transition: transform 0.18s cubic-bezier(0.22, 1.5, 0.36, 1) !important;
+  }
+  .tier-pill::before {
+    content: "★" !important;
+    font-size: 12px !important;
+    line-height: 1 !important;
+    color: currentColor !important;
+    opacity: 0.85 !important;
+  }
+  .tier-pill.t1 {
+    color: #1348B5 !important;
+    background: linear-gradient(180deg, #F4FAFF 0%, #D8EBFF 100%) !important;
+    border-color: #A9CDF7 !important;
+    box-shadow: 0 2.5px 0 #9CC0EE, 0 4px 10px rgba(29, 101, 218, 0.16) !important;
+  }
+  .tier-pill.t2 {
+    color: #3B4C66 !important;
+    background: linear-gradient(180deg, #FFFFFF 0%, #D9E3F0 100%) !important;
+    border-color: #B4C4D9 !important;
+    box-shadow: 0 2.5px 0 #9FB0C7, 0 4px 10px rgba(59, 76, 102, 0.16) !important;
+  }
+  .tier-pill.t3 {
+    color: #7A4A00 !important;
+    background: linear-gradient(180deg, #FFF9E0 0%, #FFDF86 100%) !important;
+    border-color: #EFC254 !important;
+    box-shadow: 0 2.5px 0 #D19A24, 0 4px 10px rgba(209, 154, 36, 0.22) !important;
+  }
+  .tier-pill.t4 {
+    color: #FFFFFF !important;
+    background: linear-gradient(180deg, #9B6BF2 0%, #6D3BD4 60%, #5527AE 100%) !important;
+    border-color: #E6D2FF !important;
+    box-shadow: 0 2.5px 0 #44219A, 0 6px 14px rgba(85, 39, 174, 0.32) !important;
+    text-shadow: 0 1px 0 rgba(40, 10, 90, 0.45) !important;
+  }
+  .tier-pill.t4::before { content: "👑" !important; font-size: 13px !important; }
+  .evo-dex-btn {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    min-height: 44px !important;
+    padding: 0 16px !important;
+    border-radius: 999px !important;
+    border: 1.5px solid #C9DEFA !important;
+    border-bottom: 3px solid #A9C8F5 !important;
+    background: linear-gradient(180deg, #FFFFFF 0%, #EAF3FF 100%) !important;
+    color: #1348B5 !important;
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.01em !important;
+    cursor: pointer !important;
+    box-shadow: 0 3px 8px rgba(29, 101, 218, 0.12) !important;
+    white-space: nowrap !important;
+  }
+  .evo-dex-btn .evo-dex-arrow { font-size: 15px !important; line-height: 1 !important; margin-top: -2px !important; }
+  .evo-dex-btn:active { transform: translateY(2px) !important; border-bottom-width: 2px !important; }
+
+  /* 진화 도감 모달 */
+  .evo-modal { z-index: 1300 !important; }
+  .evo-sheet { max-width: 400px !important; padding: 18px 14px 15px !important; }
+  .evo-now {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px 8px !important;
+    margin: 0 0 16px !important;
+    padding: 10px 12px !important;
+    border-radius: 14px !important;
+    background: #EAF3FF !important;
+    border: 1px solid #C9DEFA !important;
+    color: #0F2A56 !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    line-height: 1.4 !important;
+    text-align: center !important;
+    word-break: keep-all !important;
+  }
+  .evo-now b { color: #1348B5 !important; font-weight: 900 !important; }
+  .evo-now .evo-now-sep { color: #A9C2E2 !important; font-weight: 900 !important; }
+  .evo-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    align-items: end !important;
+    padding: 10px 0 4px !important;
+  }
+  .evo-card {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 3px !important;
+    min-width: 0 !important;
+    padding: 10px 2px 9px !important;
+    border-radius: 18px !important;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F3F9FF 100%) !important;
+    border: 1.5px solid #DCE8F8 !important;
+    border-bottom: 3.5px solid #C9DDF6 !important;
+    text-align: center !important;
+  }
+  .evo-card.is-current {
+    background: linear-gradient(180deg, #FFFFFF 0%, #E1EFFF 100%) !important;
+    border-color: #6FAEF6 !important;
+    border-bottom-color: #2B7AF0 !important;
+    box-shadow: 0 4px 0 #1D65DA, 0 10px 18px rgba(29, 101, 218, 0.24) !important;
+    transform: translateY(-3px) !important;
+  }
+  .evo-card.is-locked .evo-thumb img { filter: saturate(0.5) brightness(0.9) !important; opacity: 0.6 !important; }
+  .evo-card.is-locked .evo-name, .evo-card.is-locked .evo-lv { opacity: 0.68 !important; }
+  .evo-thumb {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 74px !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 50% !important;
+    background: #BFE0FF !important;
+    border: 2.5px solid #FFFFFF !important;
+    box-shadow: 0 0 0 1.5px #C9DEFA, 0 5px 10px rgba(29, 101, 218, 0.2) !important;
+    margin-bottom: 4px !important;
+  }
+  .evo-card.is-current .evo-thumb { box-shadow: 0 0 0 2px #3D8DF7, 0 0 14px rgba(61, 141, 247, 0.5), 0 6px 12px rgba(29, 101, 218, 0.28) !important; }
+  .evo-thumb img { width: 100% !important; height: 100% !important; display: block !important; border-radius: 50% !important; object-fit: cover !important; }
+  .evo-tag {
+    position: absolute !important;
+    left: 50% !important;
+    bottom: -8px !important;
+    transform: translateX(-50%) !important;
+    white-space: nowrap !important;
+    font-size: 9.5px !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    padding: 3px 7px !important;
+    border-radius: 999px !important;
+    z-index: 2 !important;
+  }
+  .evo-tag.now {
+    background: linear-gradient(180deg, #3D8DF7 0%, #1D65DA 100%) !important;
+    color: #FFFFFF !important;
+    border: 1.5px solid #FFFFFF !important;
+    box-shadow: 0 2px 5px rgba(19, 72, 181, 0.35) !important;
+  }
+  .evo-tag.lock {
+    background: #FFFFFF !important;
+    border: 1px solid #CFE1F7 !important;
+    font-size: 10px !important;
+    padding: 2px 5px !important;
+    box-shadow: 0 1px 3px rgba(29, 101, 218, 0.14) !important;
+  }
+  .evo-lv { font-size: 11px !important; font-weight: 900 !important; color: #1D65DA !important; letter-spacing: -0.01em !important; }
+  .evo-name { font-size: 14px !important; font-weight: 900 !important; color: #0F2A56 !important; letter-spacing: -0.02em !important; line-height: 1.15 !important; }
+  .evo-cond { font-size: 10.5px !important; font-weight: 800 !important; color: #6B85A6 !important; white-space: nowrap !important; letter-spacing: -0.02em !important; }
+  .evo-foot {
+    margin: 10px 0 0 !important;
+    text-align: center !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    color: #7E97B8 !important;
+    line-height: 1.45 !important;
+    word-break: keep-all !important;
+  }
+
+  /* 캐치 완료 팝업: 진화 완료 알림 */
+  #cheerToast .ct-evo-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto 4px !important;
+    padding: 6px 14px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(180deg, #9B6BF2 0%, #6D3BD4 58%, #5527AE 100%) !important;
+    color: #FFFFFF !important;
+    font-size: 13.5px !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.01em !important;
+    border: 2px solid #EBDCFF !important;
+    box-shadow: 0 3px 0 #44219A, 0 6px 12px rgba(85, 39, 174, 0.35) !important;
+    text-shadow: 0 1px 0 rgba(40, 10, 90, 0.45) !important;
+    animation: evoPillPop 0.55s cubic-bezier(0.22, 1.5, 0.36, 1) both !important;
+  }
+  #cheerToast .ct-evo-pill[hidden] { display: none !important; }
+  #cheerToast .ct-evo-pill.t2 { background: linear-gradient(180deg, #FFFFFF 0%, #D9E3F0 100%) !important; color: #33445E !important; border-color: #FFFFFF !important; box-shadow: 0 3px 0 #9FB0C7, 0 6px 12px rgba(59, 76, 102, 0.22) !important; text-shadow: none !important; }
+  #cheerToast .ct-evo-pill.t3 { background: linear-gradient(180deg, #FFE58A 0%, #F5B82E 55%, #E08E0B 100%) !important; color: #5A3A00 !important; border-color: #FFF6D2 !important; box-shadow: 0 3px 0 #B26E0C, 0 6px 12px rgba(201, 138, 18, 0.32) !important; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) !important; }
+  #cheerToast img.ct-hero-evo {
+    width: 128px !important;
+    height: 128px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    border: 4px solid #FFFFFF !important;
+    box-shadow: 0 0 0 2px #C9DEFA, 0 10px 18px rgba(29, 101, 218, 0.3), 0 0 22px rgba(255, 214, 122, 0.55) !important;
+    background: #BFE0FF !important;
+  }
+  @keyframes evoPillPop {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+</style>
 </head>
 <body>
 <img src="bg-pop.webp" alt="" class="pop-bg-img" aria-hidden="true">
@@ -6603,10 +6829,14 @@
           <span class="hs-dot dt-gold d8"></span>
         </div>
         <div class="hero-medallion">
-          <img src="./hero-star-catch.webp?v=1" class="hero-star-img" alt="돋보기 든 캐치 별 마스코트">
+          <img id="heroStarImg" src="./hero-star-catch.webp?v=1" class="hero-star-img" alt="Lv.1 루키 별 마스코트">
         </div>
         <div class="hero-dash-inner">
           <div class="hero-greeting">반가워요! 오늘의 별을 모아봐요</div>
+          <div class="hero-tier-row">
+            <span id="heroTierPill" class="tier-pill t1">Lv.1 루키</span>
+            <button type="button" id="openEvoDexBtn" class="evo-dex-btn" aria-haspopup="dialog" aria-controls="evoDexModal">진화 도감 보기 <span class="evo-dex-arrow" aria-hidden="true">›</span></button>
+          </div>
           <div id="heroPersonalLine" class="hero-personal"><span class="hp-empty">등록자를 고르면 내 5칸 도장판과 포인트가 열려요!</span></div>
           <button type="button" id="openMyStatsBtn" class="my-stats-trigger">🔐 내 현황 보기 (4자리 확인 번호)</button>
         </div>
@@ -6640,7 +6870,7 @@
             <span class="stamp-label">5</span>
           </div>
         </div>
-        <div id="stampHelper" class="stamp-helper">등록자를 선택하면 내 5칸 도장판이 열려요!</div>
+        <div id="stampHelper" class="stamp-helper">등록자를 선택하면 내 별 캐릭터와 도장판이 열려요!</div>
         <div class="stamp-note">이번 분기 기준 (미인정 제외)</div>
       </div>
 
@@ -6859,6 +7089,23 @@
         <textarea id="memoInput" placeholder="예: 다음 달 장비 교체 검토 (성함·번호 제외)"></textarea>
       </div>
 
+    </section>
+
+    <section id="view-list" class="view">
+      <div id="listLockGate" style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:34px 22px;text-align:center;box-shadow:0 10px 26px rgba(9,34,102,0.08);">
+        <div style="display:flex;justify-content:center;margin-bottom:14px;">
+          <svg class="ico3d" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="iLkB" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#0D2F80"/></linearGradient><linearGradient id="iLkS" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E2E8F0"/><stop offset="100%" stop-color="#64748B"/></linearGradient></defs><path d="M7.5 11V7.8a4.5 4.5 0 0 1 9 0V11" stroke="url(#iLkS)" stroke-width="2.6" stroke-linecap="round" fill="none"/><rect x="4" y="10.2" width="16" height="11.2" rx="3.2" fill="url(#iLkB)"/><path d="M5.5 12.2h13" stroke="#93C5FD" stroke-width="1" stroke-linecap="round" opacity="0.5"/><circle cx="12" cy="14.9" r="1.7" fill="#FDE047"/><rect x="11.2" y="15.7" width="1.6" height="3" rx="0.8" fill="#FDE047"/></svg>
+        </div>
+        <h2 style="margin:0 0 6px;font-size:19px;font-weight:800;color:var(--text);">영업팀 전용 캐치 내역</h2>
+        <p style="margin:0 0 20px;font-size:14px;line-height:1.55;color:var(--muted);word-break:keep-all;">영업팀 비밀번호를 입력하면 등록 내역과<br>엑셀 다운로드를 볼 수 있어요.</p>
+        <form id="listLockForm" style="max-width:240px;margin:0 auto;display:grid;gap:10px;">
+          <input id="listPinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="비밀번호 입력" style="width:100%;text-align:center;letter-spacing:0.35em;font-size:20px;font-weight:700;padding:12px 14px;border-radius:12px;border:1.5px solid var(--border-strong);background:var(--bg);color:var(--text);" />
+          <button type="submit" id="listUnlockBtn" style="min-height:46px;border-radius:12px;border:0;background:linear-gradient(135deg,#0B2C7A,#1961C9);color:#FFFFFF;font-size:15px;font-weight:800;cursor:pointer;">잠금 해제</button>
+          <p id="listPinErr" role="alert" style="margin:0;font-size:13px;font-weight:600;color:#C92A2A;min-height:18px;"></p>
+        </form>
+      </div>
+
+      <div id="listUnlockedBody" hidden>
       <!-- 전체 캐치 현황 (팀 대시보드) -->
       <div class="team-dash" id="teamDash" aria-label="전체 캐치 현황">
         <div class="hero-dash-inner">
@@ -6891,24 +7138,6 @@
         </div>
       </div>
 
-    </section>
-
-    <section id="view-list" class="view">
-      <div id="listLockGate" style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:34px 22px;text-align:center;box-shadow:0 10px 26px rgba(9,34,102,0.08);">
-        <div style="display:flex;justify-content:center;margin-bottom:14px;">
-          <svg class="ico3d" width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="iLkB" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#0D2F80"/></linearGradient><linearGradient id="iLkS" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E2E8F0"/><stop offset="100%" stop-color="#64748B"/></linearGradient></defs><path d="M7.5 11V7.8a4.5 4.5 0 0 1 9 0V11" stroke="url(#iLkS)" stroke-width="2.6" stroke-linecap="round" fill="none"/><rect x="4" y="10.2" width="16" height="11.2" rx="3.2" fill="url(#iLkB)"/><path d="M5.5 12.2h13" stroke="#93C5FD" stroke-width="1" stroke-linecap="round" opacity="0.5"/><circle cx="12" cy="14.9" r="1.7" fill="#FDE047"/><rect x="11.2" y="15.7" width="1.6" height="3" rx="0.8" fill="#FDE047"/></svg>
-        </div>
-        <h2 style="margin:0 0 6px;font-size:19px;font-weight:800;color:var(--text);">영업팀 전용 캐치 내역</h2>
-        <p style="margin:0 0 20px;font-size:14px;line-height:1.5;color:var(--muted);">영업팀 비밀번호를 입력하면 등록 내역과 엑셀 다운로드를 볼 수 있어요.</p>
-        <form id="listLockForm" style="max-width:240px;margin:0 auto;display:grid;gap:10px;">
-          <input id="listPinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" placeholder="비밀번호 입력" style="width:100%;text-align:center;letter-spacing:0.35em;font-size:20px;font-weight:700;padding:12px 14px;border-radius:12px;border:1.5px solid var(--border-strong);background:var(--bg);color:var(--text);" />
-          <button type="submit" id="listUnlockBtn" style="min-height:46px;border-radius:12px;border:0;background:linear-gradient(135deg,#0B2C7A,#1961C9);color:#FFFFFF;font-size:15px;font-weight:800;cursor:pointer;">잠금 해제</button>
-          <p id="listPinErr" role="alert" style="margin:0;font-size:13px;font-weight:600;color:#C92A2A;min-height:18px;"></p>
-        </form>
-        <p style="margin:14px 0 0;font-size:12px;line-height:1.45;color:var(--muted);">실수 열람 방지용 화면 잠금이에요.<br>외부 보안이 필요한 취합은 비공개 구글 폼·시트를 써 주세요.</p>
-      </div>
-
-      <div id="listUnlockedBody" hidden>
       <div style="display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
         <button type="button" id="goalEditToggle" style="min-height:36px;padding:0 12px;border-radius:10px;border:1px solid #C9A652;background:#FBF7EC;color:#4A3709;font-size:13px;font-weight:800;cursor:pointer;">분기 목표 설정</button>
         <button type="button" id="empPinMgrToggle" style="min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text);font-size:13px;font-weight:700;cursor:pointer;">직원 번호 초기화</button>
@@ -8083,6 +8312,25 @@
   }
 
   var STAMP_BOARD_SIZE = 5;
+  var TIER_STAGES = [
+    { lv: 1, name: "루키", cond: "0~4건", img: "./hero-star-catch.webp?v=1", alt: "Lv.1 루키 별 마스코트" },
+    { lv: 2, name: "캐처", cond: "5~9건", img: "./hero-star-lv2.webp?v=1", alt: "Lv.2 캐처 별 마스코트" },
+    { lv: 3, name: "에이스", cond: "10~14건", img: "./hero-star-lv3.webp?v=1", alt: "Lv.3 에이스 별 마스코트" },
+    { lv: 4, name: "마스터", cond: "15건+", img: "./hero-star-lv4.webp?v=1", alt: "Lv.4 마스터 별 마스코트" }
+  ];
+  window.ACK_TIER_STAGES = TIER_STAGES;
+
+  function tierIndexForTotal(total) {
+    var t = Number(total) || 0;
+    if (t >= 15) return 3;
+    if (t >= 10) return 2;
+    if (t >= 5) return 1;
+    return 0;
+  }
+  function tierLabelFor(idx) {
+    var st = TIER_STAGES[idx] || TIER_STAGES[0];
+    return "Lv." + st.lv + " " + st.name;
+  }
 
   function currentQuarterEmployeeLeads(name) {
     var qKey = currentQuarterKey();
@@ -8105,6 +8353,55 @@
     return { verified: verified, pending: pending };
   }
 
+  function getSelectedTierState() {
+    var empName = (selectedEmployee && selectedEmployee.name) ? String(selectedEmployee.name).trim() : "";
+    var total = 0;
+    if (empName) total = currentQuarterEmployeeLeads(empName).length;
+    var tierIdx = empName ? tierIndexForTotal(total) : 0;
+    var boards = Math.floor(total / STAMP_BOARD_SIZE);
+    var filled;
+    if (!empName || total === 0) filled = 0;
+    else if (tierIdx >= 3) filled = STAMP_BOARD_SIZE;
+    else filled = (total % STAMP_BOARD_SIZE === 0) ? STAMP_BOARD_SIZE : (total % STAMP_BOARD_SIZE);
+    return { hasEmp: Boolean(empName), empName: empName, total: total, tierIdx: tierIdx, boards: boards, filled: filled };
+  }
+
+  function renderEvoDex() {
+    var grid = document.getElementById("evoDexGrid");
+    var nowEl = document.getElementById("evoDexNow");
+    if (!grid) return;
+    var st = getSelectedTierState();
+    var html = "";
+    for (var i = 0; i < TIER_STAGES.length; i++) {
+      var s = TIER_STAGES[i];
+      var isCur = st.hasEmp && i === st.tierIdx;
+      var isLocked = i > st.tierIdx;
+      var cls = "evo-card" + (isCur ? " is-current" : "") + (isLocked ? " is-locked" : "");
+      var tag = isCur
+        ? '<span class="evo-tag now">현재</span>'
+        : (isLocked ? '<span class="evo-tag lock" aria-label="잠김">🔒</span>' : "");
+      html += '<div class="' + cls + '">'
+        + '<div class="evo-thumb">' + tag + '<img src="' + s.img + '" alt="' + s.alt + '"></div>'
+        + '<span class="evo-lv">Lv.' + s.lv + '</span>'
+        + '<span class="evo-name">' + s.name + '</span>'
+        + '<span class="evo-cond">' + s.cond + '</span>'
+        + '</div>';
+    }
+    grid.innerHTML = html;
+    if (nowEl) {
+      if (!st.hasEmp) {
+        nowEl.innerHTML = '등록자를 선택하면 내 진화 단계가 여기에 표시돼요. 별을 모아 <b>Lv.4 마스터</b>까지 진화해 보세요!';
+      } else if (st.tierIdx >= 3) {
+        nowEl.innerHTML = '지금 <b>' + tierLabelFor(st.tierIdx) + '</b> <span class="evo-now-sep">|</span> 이번 분기 <b>' + st.total + '건</b> <span class="evo-now-sep">|</span> 👑 최고 등급 달성! (' + st.boards + '판 완성)';
+      } else {
+        var nextIdx = st.tierIdx + 1;
+        var nextMin = TIER_STAGES[nextIdx].lv === 2 ? 5 : (TIER_STAGES[nextIdx].lv === 3 ? 10 : 15);
+        nowEl.innerHTML = '지금 <b>' + tierLabelFor(st.tierIdx) + '</b> <span class="evo-now-sep">|</span> 이번 분기 <b>' + st.total + '건</b> <span class="evo-now-sep">|</span> ' + tierLabelFor(nextIdx) + ' 진화까지 <b>' + (nextMin - st.total) + '건</b>';
+      }
+    }
+  }
+  window.ackRenderEvoDex = renderEvoDex;
+
   function updateStampProgress() {
     var slots = [];
     for (var i = 1; i <= STAMP_BOARD_SIZE; i++) slots.push(document.getElementById("stampSlot" + i));
@@ -8112,18 +8409,27 @@
     var badge = document.getElementById("stampBoardBadge");
     var pillVal = document.getElementById("pointPillVal");
     var personal = document.getElementById("heroPersonalLine");
+    var heroImg = document.getElementById("heroStarImg");
+    var tierPill = document.getElementById("heroTierPill");
     if (!slots[0] || !helper) return;
 
-    var empName = (selectedEmployee && selectedEmployee.name) ? String(selectedEmployee.name).trim() : "";
-    var total = 0, filled = 0, boards = 0;
+    var st = getSelectedTierState();
+    var empName = st.empName;
+    var total = st.total;
+    var filled = st.filled;
+    var boards = st.boards;
+    var tierIdx = st.tierIdx;
     var pts = { verified: 0, pending: 0 };
-    if (empName) {
-      var mine = currentQuarterEmployeeLeads(empName);
-      total = mine.length;
-      boards = Math.floor(total / STAMP_BOARD_SIZE);
-      filled = (total > 0 && total % STAMP_BOARD_SIZE === 0) ? STAMP_BOARD_SIZE : (total % STAMP_BOARD_SIZE);
-      pts = calcQuarterPoints(mine);
+    if (empName) pts = calcQuarterPoints(currentQuarterEmployeeLeads(empName));
+
+    // 5·10·15건 등급 승급 감지 (같은 등록자, 건수가 1 늘고 티어가 올라간 순간)
+    var prevStamp = window.__ackStampState || null;
+    var tierUpIdx = -1;
+    if (empName && prevStamp && prevStamp.name === empName && total === prevStamp.total + 1) {
+      if (tierIdx > tierIndexForTotal(prevStamp.total)) tierUpIdx = tierIdx;
     }
+    window.__ackStampState = empName ? { name: empName, total: total } : null;
+    window.__ackTierUp = tierUpIdx;
 
     for (var j = 0; j < slots.length; j++) {
       if (slots[j]) slots[j].classList.toggle("on", j < filled);
@@ -8133,6 +8439,17 @@
       else { badge.textContent = ""; badge.hidden = true; }
     }
     if (pillVal) pillVal.textContent = empName ? (pts.verified + " P") : "내 점수";
+
+    var stage = TIER_STAGES[tierIdx] || TIER_STAGES[0];
+    if (heroImg) {
+      heroImg.src = stage.img;
+      heroImg.alt = stage.alt;
+    }
+    if (tierPill) {
+      tierPill.className = "tier-pill t" + stage.lv;
+      tierPill.textContent = tierLabelFor(tierIdx);
+    }
+
     if (personal) {
       if (!empName) {
         personal.innerHTML = '<span class="hp-empty">등록자를 고르면 내 5칸 도장판과 포인트가 열려요!</span>';
@@ -8144,20 +8461,29 @@
     }
 
     if (!empName) {
-      helper.textContent = "등록자를 선택하면 내 5칸 도장판이 열려요!";
+      helper.textContent = "등록자를 선택하면 내 별 캐릭터와 도장판이 열려요!";
       helper.classList.remove("all-done");
     } else if (total === 0) {
-      helper.textContent = "첫 캐치를 등록하고 1번째 별을 모아 보세요!";
+      helper.textContent = "첫 캐치로 별을 모아 ‘Lv.2 캐처’로 진화시켜 보세요!";
       helper.classList.remove("all-done");
-    } else if (filled === STAMP_BOARD_SIZE) {
-      helper.textContent = "🎉 5개 모두 모았어요! 다음 등록부터 새 도장판 시작!";
-      helper.classList.add("all-done");
+    } else if (tierIdx === 0) {
+      helper.textContent = "별 " + filled + "개! ‘Lv.2 캐처’ 진화까지 " + (5 - filled) + "개 남았어요!";
+      helper.classList.remove("all-done");
+    } else if (tierIdx === 1) {
+      helper.textContent = "별 " + filled + "개! ‘Lv.3 에이스’ 진화까지 " + (10 - total) + "개 남았어요!";
+      helper.classList.remove("all-done");
+    } else if (tierIdx === 2) {
+      helper.textContent = "별 " + filled + "개! ‘Lv.4 마스터’ 진화까지 " + (15 - total) + "개 남았어요!";
+      helper.classList.remove("all-done");
     } else {
-      helper.textContent = "별 " + filled + "개 모았어요! " + (STAMP_BOARD_SIZE - filled) + "개만 더 모으면 완성!";
-      helper.classList.remove("all-done");
+      helper.textContent = "👑 최고 등급 ‘Lv.4 마스터’ 달성! (누적 " + total + "건 | " + boards + "판 완성)";
+      helper.classList.add("all-done");
     }
     window.__ackStampFilled = filled;
     window.__ackStampTotal = total;
+
+    var dexModal = document.getElementById("evoDexModal");
+    if (dexModal && dexModal.classList.contains("open")) renderEvoDex();
   }
 
   function updateFormState() {
@@ -10249,11 +10575,24 @@
   </div>
 </div>
 
+<div id="evoDexModal" class="my-modal evo-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="evoDexTitle">
+  <div class="my-sheet evo-sheet">
+    <div class="my-head">
+      <h2 id="evoDexTitle" class="my-title">🌟 진화 도감</h2>
+      <button type="button" id="evoDexCloseBtn" class="my-close">닫기</button>
+    </div>
+    <div id="evoDexNow" class="evo-now"></div>
+    <div id="evoDexGrid" class="evo-grid"></div>
+    <p class="evo-foot">이번 분기 캐치 기준 (미인정 제외) | 5건마다 새 도장판</p>
+  </div>
+</div>
+
 <div id="cheerBackdrop" aria-hidden="true"></div>
 <canvas id="cheerCanvas" aria-hidden="true"></canvas>
 <div id="cheerToast" role="status" aria-live="polite">
-  <span class="cheer-ring" aria-hidden="true"></span><img src="star-cheer.webp" alt="캐치 완료 축하 별">
+  <span class="cheer-ring" aria-hidden="true"></span><img id="cheerMainImg" src="star-cheer.webp" alt="캐치 완료 축하 별">
   <div>
+    <div id="cheerEvoPill" class="ct-evo-pill" hidden>🎉 Lv.2 진화 완료!</div>
     <div class="ct-stamp-badge">⭐ 스탬프 완성!</div>
     <div class="ct-title">캐치 완료!</div>
     <div class="ct-sub">영업팀 확인 후 인정돼요</div>
@@ -10288,12 +10627,39 @@
     if (stampBadge) {
       var sf = window.__ackStampFilled;
       var st = window.__ackStampTotal;
-      if (typeof sf === "number" && typeof st === "number" && st > 0) {
-        stampBadge.textContent = (sf >= 5) ? "🎉 5칸 도장판 완성!" : ("⭐ 별 " + sf + "개 모았어요!");
+      if (typeof st === "number" && st >= 15) {
+        stampBadge.textContent = "🏆 " + Math.floor(st / 5) + "판 완성!";
+      } else if (typeof sf === "number" && typeof st === "number" && st > 0) {
+        stampBadge.textContent = "⭐ 별 " + sf + "개!";
       } else {
         stampBadge.textContent = "⭐ 스탬프 적립!";
       }
     }
+    var evoPill = document.getElementById("cheerEvoPill");
+    var mainImg = document.getElementById("cheerMainImg");
+    var tierUp = window.__ackTierUp;
+    var stages = window.ACK_TIER_STAGES || [];
+    if (evoPill) {
+      if (typeof tierUp === "number" && tierUp > 0 && stages[tierUp]) {
+        evoPill.hidden = false;
+        evoPill.className = "ct-evo-pill t" + stages[tierUp].lv;
+        evoPill.textContent = "🎉 Lv." + stages[tierUp].lv + " " + stages[tierUp].name + " 진화 완료!";
+        if (mainImg) {
+          mainImg.src = stages[tierUp].img;
+          mainImg.alt = stages[tierUp].alt;
+          mainImg.classList.add("ct-hero-evo");
+        }
+      } else {
+        evoPill.hidden = true;
+        evoPill.className = "ct-evo-pill";
+        if (mainImg) {
+          mainImg.src = "star-cheer.webp";
+          mainImg.alt = "캐치 완료 축하 별";
+          mainImg.classList.remove("ct-hero-evo");
+        }
+      }
+    }
+    window.__ackTierUp = -1;
     if (box) box.style.display = "block";
     if (txt) txt.textContent = catchCode ? String(catchCode) : "—";
     if (cbtn) { cbtn.textContent = "번호 복사"; cbtn.classList.remove("copied"); }
@@ -10497,6 +10863,26 @@
       }
     });
   }
+  // ===== 진화 도감 모달 =====
+  (function initEvoDex() {
+    var modal = document.getElementById("evoDexModal");
+    var openBtn = document.getElementById("openEvoDexBtn");
+    var closeBtn = document.getElementById("evoDexCloseBtn");
+    if (!modal) return;
+    function openDex() {
+      if (typeof window.ackRenderEvoDex === "function") window.ackRenderEvoDex();
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+    }
+    function closeDex() {
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+    }
+    if (openBtn) openBtn.addEventListener("click", openDex);
+    if (closeBtn) closeBtn.addEventListener("click", closeDex);
+    modal.addEventListener("click", function (e) { if (e.target === modal) closeDex(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && modal.classList.contains("open")) closeDex(); });
+  })();
 })();
 </script>
 </body>
